@@ -36,6 +36,9 @@ profiles:
     url: https://scholar.google.com/citations?user=vjSA_X0AAAAJ&hl=it&oi=ao
   - icon: academicons/orcid
     url: https://orcid.org/0000-0002-2802-2928
+  - icon: academicons/clarivate
+    url: https://www.webofscience.com/wos/author/record/ABH-3445-2020
+    label: Web of Science
 
 interests:
   - Cosmology

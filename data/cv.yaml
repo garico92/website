@@ -81,7 +81,7 @@ computing:
     hours: 72M core h
   - role: Coordinator
     project: "Leonardo (CINECA), EuroHPC EHPC-EXT-2025E02-074 — Cosmological inference of the Dark Universe with ESA Euclid"
-    hours: 3.6M CPU h
+    hours: 3.8M CPU h
   - role: Team member
     project: "MareNostrum 5 (BSC), AECT-2026-1-0010 — Euclid Cosmology: Cosmic Shear beyond average"
     hours: 9.4M CPU h
@@ -103,7 +103,7 @@ visits:
 
 service:
   - Referee for MNRAS, A&A, ApJ, The Open Journal of Astrophysics and JCAP (more than 20 papers)
-  - "Local Organising Committee: Euclid Cluster Science Group meeting (Bologna, 2023); CosmoLSS workshop (DIPC, 2023); XXVI International Remote Astronomy Olympiad (2022)"
+  - "Local Organising Committee: Euclid Cluster Science Group meeting (Bologna, 2023); CosmoLSS workshop (DIPC, 2023); XXVI International Astronomy Olympiad, II IRAO (Matera, 2022)"
   - Member of the Equality Committee of the Donostia International Physics Center, which set up the centre's first Gender Equality Plan (2020–2021)
   - Member of the American Physical Society Inclusion, Diversity, and Equity Alliance (2020–2021)
   - External collaborator of the Dark Energy Survey (2022–2023)
@@ -116,6 +116,7 @@ outreach:
   - "Speaker at the public evening [*Arriva il professorone*](../events/professorone/): cosmology with live drawings by a cartoonist (Milan, 2026)"
   - Scientific collaborator of the inclusive astronomy exhibition STRØM, Passion for Knowledge (Donostia, 2023)
   - Invited panellist, public event “Climate, Astronomy, and Extreme events” (Reggio Calabria, 2023)
+  - Jury member of the XXVI International Astronomy Olympiad, II IRAO – International Remote Astronomy Olympiad (Matera, 2022)
   - Talks in primary schools, observatories, planetaria, hospitals and astronomy events
   - Outreach films and images from my simulations, free to reuse (see the Media page)
 

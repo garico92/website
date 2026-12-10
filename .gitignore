@@ -132,3 +132,8 @@ CV/*.synctex.gz
 
 # Files waiting to be deleted by hand (template leftovers moved here on 2026-11-25)
 to_delete/
+
+# Local notes, Claude working files, private photo
+Claude outputs/
+INFO_DEPLOY.txt
+CV/passport_picture.jpg
