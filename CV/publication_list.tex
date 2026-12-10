@@ -1,0 +1,77 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% I wanted a more consistent way of creating CVs/resumes,
+% so I made a few environments for adding content.
+% There's {education}, {research_exp}, and {employment}.
+% They take certain arguments, such as start and end dates,
+% which are automatically placed into position on the
+% document. Use a separate instance of each for each item
+% on your CV.
+% Publications are rendered with \fullcite, which pulls
+% bibtex items from references.bib.
+%
+% Published by Hannah W Richards
+% Creative Commons CC BY 4.0 License
+% Originally published September 2019
+% Revised March 2020
+% Revised November 2020
+%
+% hannah.willow.richards@gmail.com
+% Please use this template as you wish, and feel free to
+% send me an email if you were able to put it to good use!
+% I always like to hear from people. If you modify and
+% republish the template, please attribute me.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+
+
+\usepackage[top=0.75in, left=1.0in, right=1.0in, bottom=1.25in]{geometry}
+\usepackage[style=authoryear,sorting=nyt,maxcitenames=7,maxbibnames=7,uniquelist=false,hyperref=true]{biblatex}
+\usepackage{hyperref}
+
+% You can place bibtex citatinos for your publications in the references.bib file, which is called here. You can download bibtex citations for your publications so that you don't have to type all the information in for each one.
+\addbibresource{references.bib}
+
+\begin{document}
+	\begin{center}
+%	    \textit{R\'esum\'e}\\
+        \textit{Publication list}\\
+		{\Large \textbf{Giovanni Aric\`o}\par}
+	%	Pronouns: he or they\\
+		%arico.giovanni.92@gmail.com\\
+		%(+39) 3293350497
+	\end{center}
+	\vspace{-0.15in}
+	\rule{\textwidth}{1pt}
+	\vspace{0.05in}
+
+    
+	\rule{0.4\textwidth}{1pt} \textbf{\large Publications:}\\
+    \vspace{0.1in}
+    \rule{0.1\textwidth}{1pt} 
+    \textbf{\large As corresponding author}\\
+    \begin{itemize}
+        \item \fullcite{Arico2023};\\Contribution: design of the project, analysis, writing of the paper;
+        \item \fullcite{Arico2021};\\Contribution: design of the project, analysis, writing of the paper;
+        \item \fullcite{Arico2020c};\\Contribution: design of the project, analysis, writing of the paper;
+        \item \fullcite{Arico2020b};\\Contribution: design of the project, analysis, writing of the paper;
+        \item \fullcite{Arico2020a};\\Contribution: design of the project, analysis, writing of the paper;
+        \item \fullcite{Grandis2023};\\Contribution: design of the project, part of the analysis, writing parts of the paper;
+        \item \fullcite{Chen2023};\\Contribution: design of the project, part of the analysis, writing parts of the paper;  
+        \item \fullcite{Ibanez2020};\\Contribution: design of the project, infrastructure work, part of the analysis, writing of the paper;
+        \item \fullcite{Zennaro2023};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Pellejero2023};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Contreras2023};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Lopez2022};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Angulo2020};\\Contribution: design of the project, infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Pellejero2022};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Ondaro2021};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Monteagudo2020};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Contreras2020};\\Contribution: infrastructure work, discussions, editing of the paper;
+        \item \fullcite{Zennaro2019};\\Contribution: infrastructure work, discussions, editing of the paper;
+    \end{itemize}
+    \vspace{0.2in}
+\rule{0.1\textwidth}{1pt} \textbf{\large With significant contributions}\\
+\rule{0.1\textwidth}{1pt} \textbf{\large Other publications}\\
+\end{document}

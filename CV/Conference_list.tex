@@ -1,0 +1,125 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% List of conferences, workshops, seminars and schools of Giovanni Aricò
+%   latexmk -pdf Conference_list.tex   (or ./build.sh, which also copies it to
+%   static/uploads/Arico_conferences.pdf for the website's Conferences page)
+%
+% The website shows the same list from data/talks.yaml: when you add an event here,
+% add it there too (newest first, same date).
+% Style: cv.cls (same as main.tex). The number of events is counted automatically.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+\usepackage[top=1.6cm, bottom=1.7cm, left=1.9cm, right=1.9cm, footskip=.8cm]{geometry}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\makeatletter
+\def\ps@cvfoot{\def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil\footnotesize\sffamily\color{cvmuted}Giovanni Aric\`o \textperiodcentered{} Conferences and talks \textperiodcentered{} \thepage/\pageref*{LastPage}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{cvfoot}
+
+% count the items of the list, to write "I have participated in N events"
+\usepackage{etoolbox,refcount}
+\newcounter{countitems}
+\newcounter{nextitemizecount}
+\newcommand{\setupcountitems}{%
+  \stepcounter{nextitemizecount}%
+  \setcounter{countitems}{0}%
+  \preto\item{\stepcounter{countitems}}%
+}
+\makeatletter
+\newcommand{\computecountitems}{%
+  \edef\@currentlabel{\number\c@countitems}%
+  \label{countitems@\number\numexpr\value{nextitemizecount}-1\relax}%
+}
+\newcommand{\nextitemizecount}{%
+  \getrefnumber{countitems@\number\c@nextitemizecount}%
+}
+\makeatother
+\AtBeginEnvironment{itemize}{\setupcountitems}
+\AtEndEnvironment{itemize}{\computecountitems}
+\setlist[itemize]{itemsep=.18\baselineskip, label={\color{cvaccent}\small\textbullet}}
+
+\begin{document}
+
+\cvheader{Giovanni Aric\`o}
+  {Conferences, workshops, seminars and schools}
+  {\cvcontact{\faEnvelope[regular]}{arico@bo.infn.it}{mailto:arico@bo.infn.it}%
+   \cvcontact{\faGlobe}{garico92.github.io/website/conferences}{https://garico92.github.io/website/conferences/}%
+   \cvcontact{\faPlayCircle[regular]}{recorded talks}{https://garico92.github.io/website/talks/}}
+
+I have participated in and contributed to \nextitemizecount{} international events, including conferences, meetings, workshops, seminars and schools, most recent first. An up-to-date version, with the recordings, is at \href{https://garico92.github.io/website/conferences/}{garico92.github.io/website/conferences}.
+
+\cvsection{Scientific events}
+\begin{itemize}
+     \item Seminar ``The interplay between gravity and baryons in the large-scale structure of the universe'', Osservatorio di Roma, INAF, Roma \textit{20/10/2026};
+    \item Talk at the Euclid Weak Lensing Science Working Group Meeting at Scuola Superiore Meridionale, Napoli \textit{12/10-16/10 2026};
+    \item Participation and discussion leading at the \href{https://aspenphys.org/event/new-cross-correlation-perspectives-on-cosmic-baryons/}{new cross-correlation perspective on cosmic baryons} Aspen summer program workshop, Aspen, Colorado \textit{23/08-13/09 2026};
+    \item Talk at the \href{https://www.fundacion.udc.es/cosmology-conference-coruna-2026/}{New Frontiers in Cosmology} conference, A Coruña \textit{10-14/08/2026}; 
+    \item Keynote talk at the \href{https://indico.in2p3.fr/event/38089/}{non-Gaussian Universe} workshop, Heraklion \textit{16-19/06/2026} (\href{https://indico.in2p3.fr/event/38089/contributions/172685/attachments/102323/159135/Giovanni_slides.pdf}{slides}); 
+    \item Euclid Consortium Meeting, Barcelona \textit{25-29/05/2026}; 
+    \item Invited seminar at CEA Paris-Saclay \textit{13/05/2026}; 
+    \item Talk at the \href{https://inspirehep.net/conferences/3112694}{UniVersum VII} conference, Napoli \textit{6-8/05/2026}; 
+    \item Talk at the \href{https://workshops.ice.csic.es/event/11/}{Euclid Cosmological Simulations SWG} meeting, Barcelona \textit{13-14/04/2026};
+    \item Seminar at the CMB/LSS meeting, Institute of Astronomy, University of Cambridge, Cambridge \textit{9/04/2026};
+    \item Talk at conference \href{https://www.kitp.ucsb.edu/activities/cmblss-c26}{New Synergies in Multi-Probe Cosmology}, Kavli Institute for Theoretical Physics (KITP), Santa Barbara \textit{2-6/02/2026}, \href{https://online.kitp.ucsb.edu/online/cmblss-c26/arico/}{(link)};
+    \item Participation in the workshop Cosmology from Euclid Data Release 1, International Space Science Institute, Bern \textit{19-22/01/2026};
+    \item Talk at the Euclid Weak Lensing Science Working Group Meeting at the Laboratoire d’Astrophysique de Marseille, Marseille \textit{29/09-03/10 2025};
+    \item Invited lecturer at the Cosmology School \href{https://www.institut-pascal.universite-paris-saclay.fr/en/scientific-programs/cosmological-surveys-and-synergies-colours}{COLOURS}, Institut Pascal, Paris \textit{2-13/06/2025};
+    \item Talk at the workshop \href{https://www.munich-iapbp.de/activities/activities-2025/cosmological-surveys}{Big Data, Big Questions}, MIAPbP, Munich, \textit{12-23/05/2025};
+    \item Talk at the \href{https://indico.ice.csic.es/event/44/}{Euclid Cosmological Simulations SWG} meeting, Barcelona \textit{5-7/03/2025};
+    \item Talk in the conference ``\href{https://www.sexten-cfa.eu/event/steeprise25/}{Cosmology on the steep rise}'', Sexten \textit{3-7/02/2025};
+    \item Invited plenary talk and chair of session at the workshop ``Early and Late Universe Cosmology'', University Paris-Saclay, \textit{18-22/11/2024};
+    \item Invited talk at the workshop ``Mock Barcelona'', Barcelona, \textit{8-11/10/2024};
+    \item Invited talk at the workshop ``Testing gravity with the Large-Scale Structure of the Universe'', IFPU, Trieste, \textit{9-13/09/2024};
+    \item Discussion leader at the Euclid Consortium meeting, University La Sapienza, Rome, \textit{17-21/06/2024};
+    \item Invited talk and chair of session at the workshop \href{https://indico.ipmu.jp/event/429/overview}{Baryons in the Universe}, Kavli IPMU Tokyo, \textit{8-12/04/2024};
+    \item Invited cosmology seminar at Beecroft Institute for Particle Astrophysics and Cosmology, University of Oxford, \textit{20/02/2024};
+    \item Invited seminar at the CosKASI Early Career Researcher series, Korea Astronomy and Space Science Institute, Daejeon, \textit{5/10/2023} (\href{https://www.youtube.com/watch?v=XPx8WVotkm0&ab_channel=CosKASI}{link}); 
+    \item Talk at the Euclid Cosmological Simulations SWG meeting, Barcelona \textit{15-17/11/2023};
+    \item Talk in the COSMO23 conference, Madrid \textit{11-15/09/2023}; 
+    \item Invited as an expert in the panel discussion: The State of $S_8$ in 2023, Cosmology from Home conference, \textit{3-14/07/2023} (\href{https://www.youtube.com/watch?v=tZm5_lgUDfI&list=PLbV-Vnyt_ZBtIeg3T-coefACs6ez-M-9G&index=10&t=1s&ab_channel=CosmologyfromHome}{youtube link}); 
+    \item Invited expert at the CosmologyTalk Miniworkshop Cosmology Results from Cosmic Shear Reanalyses by DES+KiDS \& BACCOemu, online, \textit{26/06/2023}; 
+    \item Invited cosmology seminar at ETH Zurich, \textit{05/06/2023}; 
+    \item Talk at the workshop CosmoLSS - Cosmology with the LSS, DIPC, Donostia, \textit{15-18/05/2023};
+    \item Talk at the workshop Future Science with CMB x LSS, YITP, Kyoto University, \textit{10-14/04/2023};
+    \item Invited talk at the Cosmology Talk series, \textit{09/04/2023}  (\href{https://www.youtube.com/watch?v=023dBECojxM&t=13s&ab_channel=CosmologyTalks}{youtube link});
+    \item Talk at the online meeting Dark Energy Survey General Weak Lensing, \textit{15/03/2023};
+    \item Invited plenary talk at the online conference Cosmology from Home, \textit{04-15/07/2022} (\href{https://www.youtube.com/watch?v=hIXDmuQ25zM&t=1897s&ab_channel=CosmologyfromHome}{youtube link});
+    \item Talk at the workshop Advances in Cosmology through Numerical Simulations, MIAPbP Munich, \textit{09/05-03/06 2022};
+    \item Euclid Consortium meeting, Oslo, \textit{25-29/04/2022};
+    \item Talk at the FoF conference, IATE/OAC of Córdoba, Argentina \textit{18-22/04/2022} (\href{https://www.youtube.com/watch?v=Dcfjjt6Pb-k&ab_channel=FoFmeeting}{link});
+    \item Invited talk at the workshop Cosmology with Weak Lensing: Beyond the Two-point Statistics, YITP, Kyoto University, \textit{11-15/04/2022};
+    \item Invited seminar at ICS, University of Zurich, \textit{08/04/2022} (\href{  https://www.youtube.com/watch?v=YyeaQ5BYMdo&t=1892s&ab_channel=ICSUZH}{youtube link}); 
+    \item Cosmology Talk miniworkshop on Baryonic effects in clustering analyses, online \textit{28/01/2022};
+     \item Invited seminar at ICCUB Barcelona, \textit{12/06/2021} (\href{  https://www.youtube.com/watch?v=Ti5mxmNNjT0&t=749s&ab_channel=Cosmologyathome}{youtube link}); 
+    \item Talk in Weak-Lensing Simulation Group of Euclid, Barcelona, \textit{11/05/2021}; 
+    \item Invited seminar at University of Oxford, \textit{7/05/2021};
+    \item Invited seminar at MPA of Garching, \textit{3/11/2020};
+    \item Invited seminar at Center for Theoretical Physics Polish Academy of Science, Warsaw, \textit{2/11/2020};
+    \item Talk at the Euclid Working Group IntraScienceTaskforce:NonLinear, \textit{12/06/2020};
+    \item Talk at the Euclid Consortium Meeting 2020, Barcelona, \textit{04-08/05/2020};
+    \item Invited speaker, chair and discussion leader at the workshop Mock Innsbruck, Innsbruck, \textit{09-14/03/2020};
+    \item Talk in Weak-Lensing Simulation Group of Euclid, Barcelona, \textit{19-22/11/2019}; 
+    \item Poster at the conference Dark Matera, Matera, \textit{01-07/09/2019};
+    \item Talk at Zaragoza University PhD Students Day, \textit{26/06/2019};
+    \item MPA Summer School on Large Scale Structure, Berlin, \textit{23-27/07/2018};
+    \item VI Meeting on Fundamental Cosmology, Granada, \textit{28-30/05/2018};
+    \item CosmoStat Conference - Statistical Challenges in 21st Century Cosmology, Valencia, \textit{22-25/05/2018};
+    \item ADA IX conference, Valencia, \textit{20-22/05/2018};
+    \item Cosmology School in the Canary Islands, Fuerteventura, \textit{18-22/09/2017};
+    \item Fundamental Cosmological Meeting, Teruel, \textit{11-13/09/2017};
+    %\item INAF Astronomy winter school - Roma Tor Vergata, Rome, \textit{2009};  
+    \end{itemize}
+
+\cvsection{Outreach events}
+\begin{itemize}
+  \item ``Arriva il professorone'', public evening on cosmology with live drawings by the cartoonist Davide La Rosa and questions from the host Davide Arcuri and the audience, ARCI L'Impegno, Milan \textit{20/11/2026} (\href{https://garico92.github.io/website/events/professorone/}{photos});
+  \item ``Incontro con un astrofisico'', an astronomy lesson for gifted children at the neuropsychiatry department of the Poliambulatorio San Camillo, San Lazzaro di Savena (Bologna) \textit{1/12/2025};
+  \item Scientific collaborator of the inclusive astronomy exhibition STR{\O}M, Passion for Knowledge, San Sebasti\'an \textit{2-7/10/2023};
+  \item Jury member of the XXVI International Astronomy Olympiad (II IRAO -- International Remote Astronomy Olympiad), Matera \textit{15-24/10/2022};
+\end{itemize}
+
+\end{document}

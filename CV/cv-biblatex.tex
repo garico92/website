@@ -1,0 +1,103 @@
+% ---------------------------------------------------------------------------
+% cv-biblatex.tex — bibliography style shared by all CV layouts.
+%   \input{cv-biblatex} after \documentclass (it loads biblatex and reads references.bib).
+%
+%   * my name in bold, wherever it appears in the author list;
+%   * long author lists are cut ("et al.") and, if my name was cut, it is added back
+%     with my position, e.g.  "... et al. [G. Aricò, 38th author]" (the .bib author lists of
+%     large collaborations are often truncated, so no total is given);
+%   * title linked to the DOI, arXiv number linked to the abstract page;
+%   * short journal names (MNRAS, A&A, ...), no ISSN/URL/month/issue, no "In:".
+% Optional, before \input:  \def\cvmaxnames{6}  \def\cvminnames{3}
+% ---------------------------------------------------------------------------
+\providecommand{\cvmaxnames}{6}
+\providecommand{\cvminnames}{3}
+\usepackage[backend=biber, style=authoryear, sorting=ydnt, dashed=false,
+            maxbibnames=\cvmaxnames, minbibnames=\cvminnames, maxcitenames=2,
+            giveninits=true, uniquename=false, uniquelist=false,
+            doi=false, url=false, isbn=false, eprint=true, date=year]{biblatex}
+\usepackage{xstring}
+\addbibresource{references.bib}
+
+% --- clean-up and short journal names (applied when biber reads references.bib)
+\DeclareSourcemap{
+  \maps[datatype=bibtex]{
+    \map{
+      \step[fieldset=issn, null]  \step[fieldset=url, null]  \step[fieldset=month, null]
+      \step[fieldset=number, null] \step[fieldset=keywords, null] \step[fieldset=adsnote, null]
+      \step[fieldset=adsurl, null] \step[fieldset=primaryclass, null]
+    }
+    \map[overwrite]{ % article number (A&A "A188", ...) replaces a page count
+      \step[fieldsource=eid, match=\regexp{\A[A-Za-z]?\d+\Z}, final]
+      \step[fieldset=pages, origfieldval]
+      \step[fieldset=eid, null]
+    }
+    \map{ \step[fieldsource=eid, match=\regexp{\AarXiv}, final] \step[fieldset=eid, null] }
+    \map{ \step[fieldsource=journal, match=\regexp{Monthly\s+Notices.*}, replace={MNRAS}] }
+    \map{ \step[fieldsource=journal, match=\regexp{\A\\mnras\Z}, replace={MNRAS}] }
+    \map{ \step[fieldsource=journal, match=\regexp{Astronomy\s+(and|\\?\x{26})\s+Astrophysics}, replace={\\aandA}] }
+    \map{ \step[fieldsource=journal, match=\regexp{\A\\aap\Z}, replace={\\aandA}] }
+    \map{ \step[fieldsource=journal, match=\regexp{Journal\s+of\s+Cosmology.*}, replace={JCAP}] }
+    \map{ \step[fieldsource=journal, match=\regexp{\A\\jcap\Z}, replace={JCAP}] }
+    \map{ \step[fieldsource=journal, match=\regexp{The\s+Open\s+Journal\s+of\s+Astrophysics}, replace={OJAp}] }
+    \map{ \step[fieldsource=journal, match=\regexp{\A\\apj\Z}, replace={ApJ}] }
+  }
+}
+
+\providecommand{\aandA}{A\&A} % used by the journal map above (an & cannot be written in the map)
+
+% --- my name in bold (matched on the family name, whatever the accent markup in the .bib)
+\makeatletter
+\newcommand*{\cv@me}{Aric}
+\newcounter{cvmypos}\newcounter{cvntot}
+\newcommand*{\cv@ifme}[2]{%
+  \edef\cv@fam{\detokenize\expandafter{\namepartfamily}}%
+  \edef\cv@pat{\detokenize\expandafter{\cv@me}}%
+  \expandafter\expandafter\expandafter\IfSubStr\expandafter\expandafter\expandafter
+    {\expandafter\cv@fam\expandafter}\expandafter{\cv@pat}{#1}{#2}}
+\renewcommand*{\mkbibnamefamily}[1]{\cv@ifme{\textbf{#1}}{#1}}
+\renewcommand*{\mkbibnamegiven}[1]{\cv@ifme{\textbf{#1}}{#1}}
+% silent pass over the full list: remember my position and the number of authors
+\DeclareNameFormat{cv@findme}{%
+  \global\setcounter{cvntot}{\value{listtotal}}%
+  \cv@ifme{\global\setcounter{cvmypos}{\value{listcount}}}{}}
+\newcommand*{\cv@ordinal}[1]{#1%
+  \ifnum\numexpr#1-((#1-50)/100)*100\relax>10 \ifnum\numexpr#1-((#1-50)/100)*100\relax<14 th\else\cv@lastdigit{#1}\fi
+  \else\cv@lastdigit{#1}\fi}
+\newcommand*{\cv@lastdigit}[1]{\ifcase\numexpr#1-((#1-5)/10)*10\relax th\or st\or nd\or rd\else th\fi}
+\renewbibmacro*{author}{%
+  \ifnameundef{author}{}{%
+    \setcounter{cvmypos}{0}\setcounter{cvntot}{0}%
+    \printnames[cv@findme][1-9999]{author}%
+    \printnames{author}%
+    \ifboolexpr{ test {\ifnumgreater{\value{cvntot}}{\cvmaxnames}}
+                 and test {\ifnumgreater{\value{cvmypos}}{\cvminnames}} }
+      {\setunit{\addspace}\printtext[brackets]{\textbf{G.~Aricò},
+        \cv@ordinal{\arabic{cvmypos}}~author}}%
+      {}%
+    \setunit{\addspace}\usebibmacro{date+extradate}}}
+\makeatother
+
+% --- names as "G. Aricò" everywhere; \fullcite with the same author limits as the bibliography
+\DeclareNameAlias{sortname}{given-family}
+\makeatletter
+\DeclareCiteCommand{\fullcite}
+  {\defcounter{maxnames}{\cvmaxnames}\defcounter{minnames}{\cvminnames}\usebibmacro{prenote}}
+  {\usedriver{}{\thefield{entrytype}}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+\makeatother
+
+% --- compact entries: no "In:", title linked to the DOI, arXiv as a link
+\renewbibmacro{in:}{}
+\DeclareFieldFormat[article,misc,unpublished]{title}{%
+  \iffieldundef{doi}{#1}{\href{https://doi.org/\thefield{doi}}{#1}}}
+\DeclareFieldFormat{journaltitle}{\mkbibemph{#1}}
+\DeclareFieldFormat{extradate}{} % no 2021a/2021b letters
+\DeclareFieldFormat[article]{volume}{\textbf{#1}}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{eprint:arxiv}{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareFieldAlias{eprint:arXiv}{eprint:arxiv}
+\renewcommand*{\bibfont}{\small}
+\setlength{\bibitemsep}{.45\baselineskip}
+\setlength{\bibhang}{1.2em}

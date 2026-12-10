@@ -1,0 +1,23 @@
+\documentclass{cv}
+
+\usepackage[top=0.75in, left=0.75in, right=0.75in, bottom=0.75in]{geometry}
+
+\usepackage[
+    backend=biber,
+    sorting=ydnt,   % Sort by year (descending), name, title
+    defernumbers=true
+]{biblatex}
+
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\addbibresource{conferences.bib}
+\begin{document}
+
+\nocite{*}
+
+\printbibliography[
+    title={Conferences and Seminars},
+    sorting=ydnt
+    ]
+\end{document}

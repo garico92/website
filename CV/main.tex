@@ -1,0 +1,179 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Full CV of Giovanni Aricò  —  compile with:  latexmk -pdf main.tex
+% (pdflatex + biber; packages from TeX Live: xcharter, sourcesanspro,
+%  fontawesome5, biblatex, xstring, tabularx, enumitem)
+%
+% Layout: cv.cls (new commands \cvheader, \cvsection, \cventry, \cvdated).
+% Bibliography style: cv-biblatex.tex (my name in bold, DOI/arXiv links).
+% Alternative layouts of the same content: cv_web.tex (2 pages, for the
+% website) and cv_grant.tex (CV + track record, for grant applications).
+%
+% Originally based on the CV template by Hannah W Richards
+% (Creative Commons CC BY 4.0, 2019-2020).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+\usepackage[top=1.6cm, bottom=1.7cm, left=1.8cm, right=1.8cm, footskip=.8cm]{geometry}
+\def\cvmaxnames{7}\def\cvminnames{3}
+\input{cv-biblatex}
+\usepackage{hyperref}
+
+% page numbers "Giovanni Aricò — CV — page x/y" at the bottom
+\usepackage{lastpage}
+\makeatletter
+\def\ps@cvfoot{\def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil\footnotesize\sffamily\color{cvmuted}Giovanni Aric\`o \textperiodcentered{} Curriculum Vitae \textperiodcentered{} \thepage/\pageref*{LastPage}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{cvfoot}
+
+\begin{document}
+
+\cvheader{Giovanni Aric\`o}
+  {Senior Research Fellow \textperiodcentered{} INFN Bologna}
+  {\cvcontact{\faEnvelope[regular]}{arico@bo.infn.it}{mailto:arico@bo.infn.it}%
+   \cvcontact{\faGlobe}{garico92.github.io/website}{https://garico92.github.io/website/}%
+   \cvcontact{\faOrcid}{ORCID}{https://orcid.org/0000-0002-2802-2928}%
+   \cvcontact{\faGithub}{garico92}{https://github.com/garico92}%
+   \cvcontact{\faGraduationCap}{Google Scholar}{https://scholar.google.com/citations?user=vjSA_X0AAAAJ}%
+   \cvcontact{\faIdBadge[regular]}{Web of Science}{https://www.webofscience.com/wos/author/record/ABH-3445-2020}%
+   \cvcontact{\faLinkedin}{LinkedIn}{https://www.linkedin.com/in/giovanni-aric\%C3\%B2-8832684a/}}
+   %(+39) 3293350497
+
+\cvsection{Research positions}
+
+\cventry{2025\,--\,2027}{Senior Research Fellow}
+  {Istituto Nazionale di Fisica Nucleare (INFN), Bologna, Italy}
+  {\cvlabel{Topics}{large-scale structure of the Universe, cosmological parameters, modified gravity, baryonic physics, $N$-body simulations}\newline
+   \cvlabel{Advisor}{Prof.~Marco Baldi}}
+
+\cventry{2022\,--\,2024}{Postdoctoral Researcher}
+  {Institute for Computational Science, University of Z\"urich, Switzerland}
+  {\cvlabel{Topics}{large-scale structure, simulations, baryons, machine learning}\newline
+   \cvlabel{Advisors}{Prof.~Aurel Schneider, Prof.~Joachim Stadel}}
+
+\cvsection{Education}
+
+\cventry{2017\,--\,2021}{PhD in Physics \textmd{\textperiodcentered{} Qualification: Outstanding}}
+  {Universidad de Zaragoza; Donostia International Physics Center (DIPC), San Sebasti\'an; Centro de F\'isica del Cosmos de Arag\'on (CEFCA), Teruel; Spain}
+  {\cvlabel{Thesis}{\href{https://zaguan.unizar.es/record/110751}{\emph{Cosmology with baryons: modelling the cosmic matter distribution for Large-Scale Structure analyses}}}\newline
+   \cvlabel{Research plan}{Maximising the information from next-generation surveys}\newline
+   \cvlabel{Supervisors}{Prof.~Raul E.~Angulo, Dr.~Carlos Hern\'andez-Monteagudo}}
+%  \textbf{Tutor:} Prof. Dr. Theopisti Dafne;
+
+\cventry{2014\,--\,2017}{Master's Degree in Astrophysics and Cosmology \textmd{\textperiodcentered{} 110/110}}
+  {Universit\`a di Bologna (Alma Mater Studiorum), Italy}
+  {\cvlabel{Thesis}{\href{http://amslaurea.unibo.it/13167/}{\emph{Testing the methods to reconstruct and model the Baryonic Acoustic Oscillations of different tracers using N-body simulations}}}\newline
+   \cvlabel{Supervisors}{Prof.~Lauro Moscardini, Dr.~Federico Marulli, Dr.~Alfonso Veropalumbo}}
+
+\cventry{2011\,--\,2014}{Bachelor's Degree in Astronomy \textmd{\textperiodcentered{} 109/110}}
+  {Universit\`a di Bologna (Alma Mater Studiorum), Italy}
+  {\cvlabel{Thesis}{\href{http://amslaurea.unibo.it/7393/}{\emph{Materia degenere: fisica e applicazioni astrofisiche}}}\newline
+   \cvlabel{Supervisor}{Prof.~Daniele Dallacasa}}
+
+\cvsection{Research interests}
+
+My research lies at the interface between cosmology and astrophysics. I aim to answer fundamental questions such as the nature of dark matter and dark energy, the validity of General Relativity on the largest scales of the Universe, and the physics of galaxy formation. To do so, I analyse multi-wavelength maps of the large-scale structure of the Universe with Bayesian inference, and I optimise the extraction of information by developing new non-linear methods that combine cosmological simulations, theoretical models of astrophysics, and machine-learning techniques.
+
+\cvsection{Leadership and responsibilities}
+
+\cvdated{2025\,--\,now}{\textbf{Co-lead of the Euclid Joint Cosmological Key Project 4}, constraining baryonic physics with Euclid DR1 data}
+\cvdated{2024\,--\,now}{\textbf{Lead of the Baryonic Physics Work Package}, Euclid Cosmological Simulations Science Working Group}
+
+\cvsubsection{Supercomputing projects}
+I have long experience with high-performance computing facilities, including the most powerful European supercomputers, leading and carrying out computationally intensive projects:
+\begin{cvtable}{@{}l@{\hspace{.8em}}X@{\hspace{.8em}}r@{}}
+  \textbf{PI} & MareNostrum 5 (BSC), AECT-2025-2-0044 \emph{Constraining cosmology and astrophysics with emulators of the large-scale structure of the universe} & 6.0\,M CPU\,h\\
+  \textbf{PI} & Euclid Emulator 3 simulation project, Alps, Swiss National Supercomputing Centre (CSCS) & 72\,M core\,h\\
+  \textbf{Coordinator} & Leonardo (CINECA), EuroHPC call EHPC-EXT-2025E02-074 \emph{Cosmological inference of the Dark Universe with ESA Euclid} & 3.8\,M CPU\,h\\
+  \textbf{Team member} & MareNostrum 5 (BSC), AECT-2026-1-0010 \emph{Euclid Cosmology: Cosmic Shear beyond average} & 9.4\,M CPU\,h\\
+  \textbf{Co-PI} & MareNostrum (BSC), AECT-2022-1-0025 \emph{Towards constraining neutrino mass from galaxy clustering measurements} & 2.5\,M CPU\,h\\
+  \textbf{Team member} & MareNostrum (BSC), AECT-2019-2-0012 \emph{Numerical simulations of the large-scale structure in the Universe} & 7.2\,M CPU\,h\\
+\end{cvtable}
+
+\cvsection{Publications}
+
+I have published more than 30 papers in international peer-reviewed Q1 journals, 9 as first or corresponding author, with over 2500 citations and an h-index of 19 (source: \href{https://ui.adsabs.harvard.edu/}{NASA ADS}). Complete list: \href{https://garico92.github.io/website/publications/}{website}, \href{https://scholar.google.com/citations?user=vjSA_X0AAAAJ}{Google Scholar}. Five selected papers:
+\nocite{Burger2025,Arico2024,Arico2023,Arico2020b,Arico2020a}
+%\nocite{Arico2020c}
+\printbibliography[heading=none]
+
+\cvsection{Selected talks}
+
+I have presented my work at more than 50 international events, including conferences, workshops, schools and seminars (complete list: \href{https://garico92.github.io/website/conferences/}{garico92.github.io/website/conferences}). A selection of ten:
+\begin{itemize}
+  \item Invited lecturer at the cosmology school \href{https://www.institut-pascal.universite-paris-saclay.fr/en/scientific-programs/cosmological-surveys-and-synergies-colours}{COLOURS}, Institut Pascal, Paris-Saclay, \emph{2--13/06/2025}
+  \item Invited plenary talk and session chair, workshop \emph{Early and Late Universe Cosmology}, Universit\'e Paris-Saclay, \emph{18--22/11/2024}
+  %\item Invited talk at the workshop "Mock Barcelona", Barcelona, \textit{8-11/10/2024};
+  %\item Invited talk at the workshop "Testing gravity with the Large-Scale Structure of the Universe", IFPU, Trieste, \textit{9-13/09/2024};
+  %\item Invited cosmology seminar at Beecroft Institute for Particle Astrophysics and Cosmology, University of Oxford, \textit{20/02/2024};
+  \item Invited talk and session chair, workshop \href{https://indico.ipmu.jp/event/429/overview}{\emph{Baryons in the Universe}}, Kavli IPMU, Tokyo, \emph{8--12/04/2024}
+  \item Invited seminar, CosKASI Early Career Researcher series, Korea Astronomy and Space Science Institute, Daejeon, \emph{5/10/2023} (\href{https://www.youtube.com/watch?v=XPx8WVotkm0}{video})
+  \item Invited expert in the panel discussion \emph{The State of $S_8$ in 2023}, Cosmology from Home conference, \emph{3--14/07/2023} (\href{https://www.youtube.com/watch?v=tZm5_lgUDfI}{video})
+  %\item Invited expert at the CosmologyTalk Miniworkshop Cosmology Results from Cosmic Shear Reanalyses by DES+KiDS \& BACCOemu, online, \textit{26/06/2023};
+  %\item Invited cosmology seminar at ETH Zurich, \textit{05/06/2023};
+  %\item Talk at the workshop CosmoLSS - Cosmology with the LSS, DIPC, Donostia, \textit{15-18/05/2023};
+  %\item Talk at the workshop Future Science with CMB x LSS, YITP, Kyoto University, \textit{10-14/04/2023};
+  \item Invited talk, Cosmology Talks series, \emph{9/04/2023} (\href{https://www.youtube.com/watch?v=023dBECojxM}{video})
+  %\item Talk at the online meeting Dark Energy Survey General Weak Lensing, \textit{15/03/2023};
+  \item Invited plenary talk, Cosmology from Home conference (online), \emph{4--15/07/2022} (\href{https://www.youtube.com/watch?v=hIXDmuQ25zM&t=1897s}{video})
+  %\item Talk at the workshop Advances in Cosmology through Numerical Simulations, MIAPbP Munich, \textit{09/05-03/06 2022};
+  %\item Euclid Consortium meeting, Oslo, \textit{25-29/04/2022};
+  \item Talk, Friends of Friends (FoF) conference, IATE/OAC, C\'ordoba, Argentina, \emph{18--22/04/2022} (\href{https://www.youtube.com/watch?v=Dcfjjt6Pb-k}{video})
+  %\item Invited talk at the workshop Cosmology with Weak Lensing: Beyond the Two-point Statistics, YITP, Kyoto University, \textit{11-15/04/2022};
+  \item Invited seminar, Institute for Computational Science, University of Z\"urich, \emph{8/04/2022} (\href{https://www.youtube.com/watch?v=YyeaQ5BYMdo&t=1892s}{video})
+  %\item Cosmology Talk miniworkshop on Baryonic effects in clustering analyses, online \textit{28/01/2022};
+  \item Invited seminar, ICCUB, Barcelona, \emph{12/06/2021} (\href{https://www.youtube.com/watch?v=Ti5mxmNNjT0&t=749s}{video})
+\end{itemize}
+
+\cvsection{Research visits}
+
+\cvdated{May 2026}{Institut d'Astrophysique Spatiale, Universit\'e Paris-Saclay \emph{(10--13/05)}}
+\cvdated{Mar--Apr 2026}{Institute of Astronomy, University of Cambridge \emph{(31/03--10/04)}}
+\cvdated{Jul 2025}{Donostia International Physics Center, San Sebasti\'an \emph{(6--22/07)}}
+\cvdated{Apr 2024}{Kavli IPMU, University of Tokyo \emph{(5--21/04; also 15--25/04/2023)}}
+\cvdated{Feb 2024}{Beecroft Institute for Particle Astrophysics and Cosmology, University of Oxford \emph{(16--26/02)}}
+\cvdated{Oct--Nov 2020}{Max-Planck-Institut f\"ur Astrophysik (MPA), Garching bei M\"unchen \emph{(01/10--30/11)}}
+\cvdated{Jul--Aug 2016}{Centro de F\'isica del Cosmos de Arag\'on (CEFCA), Teruel \emph{(01/07--31/08)}}
+
+\cvsection{Service, teaching and outreach}
+
+\begin{itemize}
+  \item Referee of more than 20 papers for MNRAS, A\&A, ApJ, The Open Journal of Astrophysics and JCAP
+  \item Local Organising Committee: Euclid Cluster Science Group meeting, Bologna (15--18/05/2023); workshop \emph{CosmoLSS -- Cosmology with the LSS}, DIPC, San Sebasti\'an (15--18/05/2023); XXVI International Astronomy Olympiad -- II IRAO, Matera (15--24/10/2022)
+  \item Member of the Equality Committee of the Donostia International Physics Center, which implemented the centre's first Gender Equality Plan (2020--2021)
+  \item Member of the American Physical Society Inclusion, Diversity, and Equity Alliance (2020--2021)
+  \item External collaborator of the Dark Energy Survey (2022--2023)
+  \item Invited lecturer at the COLOURS cosmology school, Institut Pascal (2025); university tutor in physics and programming, University of Bologna (2016--2017)
+  \item Speaker at the public evening \emph{Arriva il professorone}, cosmology with live drawings by a cartoonist, Milan (20/11/2026); invited panellist at the public event \emph{Climate, Astronomy, and Extreme events}, Reggio Calabria (27/12/2023); scientific collaborator of the inclusive astronomy exhibition STR{\O}M, Passion for Knowledge, San Sebasti\'an (2--7/10/2023); jury member of the XXVI International Astronomy Olympiad -- II International Remote Astronomy Olympiad (IRAO), Matera (15--24/10/2022)
+  \item Outreach activities in primary schools, observatories and planetaria, hospitals and astronomy events; free-to-reuse films and images from my simulations (\href{https://garico92.github.io/website/media/}{Media page})
+  % \item "Incontro con un astrofisico", an astronomy lesson for gifted kids at the neuropsichiatric department of the Poliambulatorio San Camillo, San Lazzaro, (Bologna, 1/12/2025);
+\end{itemize}
+
+\cvsection{Honours, awards and research grants}
+
+\cvdated{2025}{INFN research grant (Senior Research Fellowship)}
+\cvdated{2016}{Summer fellowship, Centro de F\'isica del Cosmos de Arag\'on}
+\cvdated{2009}{Giovanni Schiaparelli National Award for Astronomy}
+%\item Member of the Italian team in the XII and XIV International Astronomy Olympiads (IAO);
+%\item Two times Italian Astronomy Olympiad winner, editions of 2007 and 2009;
+%\item ER.GO and INPS university grants (2015-2017, and 2012-2017, respectively);
+
+\cvsection{Skills and languages}
+
+\cvdated{Programming}{Python, C/C++, Fortran, SQL, Julia; MPI/OpenMP}
+\cvdated{Tools}{TensorFlow/Keras, JAX, Gadget, CLASS/CAMB, HEALPix}
+\cvdated{Languages}{Italian (native), English (proficient), Spanish (proficient), Basque (beginner)}
+%,Sicilian (proficient), German (beginner)
+
+% \cvsection{References}
+%\begin{itemize}
+%\item Prof. Dr. Raul E. Angulo (reangulo@gmail.com);
+%\item Prof. Dr. Carlos Hernández-Monteagudo (carlos.hernandez.monteagudo@iac.es);
+%\item Prof. Dr. Aurel Schneider (aurel.schneider@uzh.ch);
+%\item Prof. Dr. Joachim Stadel (stadel@gmail.com);
+%\item Prof. Dr. Dragan Huterer (huterer@umich.edu, );
+%\end{itemize}
+
+\end{document}

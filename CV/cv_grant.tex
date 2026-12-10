@@ -1,0 +1,187 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Alternative layout B — CV and track record for grant applications.
+%   latexmk -pdf cv_grant.tex      (pdflatex + biber)
+%
+% Follows the structure that ERC, MSCA, Ramón y Cajal, FIS/PRIN and most national
+% calls ask for: Part 1 "Curriculum vitae" (about 2 pages) with the standard headings,
+% Part 2 "Track record" (about 2 pages): metrics, up to 10 publications with a
+% statement of my contribution, invited talks, computing grants, software, outreach.
+% Plain, dense and printable: Times-like 11 pt, black text, dark-blue headings,
+% no photo. Adapt the page limits and headings to the call: each block is independent.
+% Sections the calls ask for that are not filled yet are left as comments (%% TODO).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}       % Times text and maths (newtx also works if installed)
+\usepackage{microtype}
+\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm, footskip=.9cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem, tabularx, booktabs, colortbl, needspace, lastpage}
+\definecolor{head}{HTML}{1E3A8A}
+\definecolor{rule}{HTML}{93A3C8}
+\definecolor{box}{HTML}{F1F4FA}
+\definecolor{muted}{HTML}{4B5563}
+
+\def\cvmaxnames{6}\def\cvminnames{3}
+\input{cv-biblatex}
+\renewcommand*{\bibfont}{\normalsize}
+\usepackage[colorlinks, urlcolor=head, linkcolor=head, pdfauthor={Giovanni Aric\`o}, pdftitle={Giovanni Aric\`o -- CV and track record}]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist{nosep, leftmargin=1.2em, itemsep=1.5pt}
+\makeatletter
+\def\ps@grant{\def\@oddhead{\footnotesize\color{muted}Giovanni Aric\`o\hfill\@parttitle}\def\@evenhead{\@oddhead}%
+  \def\@oddfoot{\hfil\footnotesize\color{muted}\thepage\ of \pageref*{LastPage}\hfil}\let\@evenfoot\@oddfoot}
+\def\@parttitle{Curriculum vitae}
+\newcommand{\parttitle}[1]{\gdef\@parttitle{#1}}
+\makeatother
+\pagestyle{grant}
+
+% ---- building blocks
+\newcommand{\cvpart}[2]{\par\addvspace{4pt}{\Large\bfseries\color{head}#1}\hfill{\small\color{muted}#2}\par\vspace{3pt}{\color{head}\rule{\linewidth}{1pt}}\par\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{8pt}\needspace{4\baselineskip}{\small\bfseries\color{head}\MakeUppercase{#1}}\par\nopagebreak\vspace{-1pt}{\color{rule}\rule{\linewidth}{.4pt}}\par\nopagebreak\vspace{2pt}}
+% \row{dates}{text}: dated line, dates in a fixed column
+\newcommand{\row}[2]{\par\noindent\begin{tabularx}{\linewidth}{@{}p{6.3em}@{\hspace{.7em}}X@{}}#1 & #2\end{tabularx}\par\vspace{1.5pt}}
+% \contrib{key}{statement}: a publication with my contribution
+\newcounter{pubno}
+\newcommand{\contrib}[2]{\par\addvspace{3.5pt}\needspace{3\baselineskip}\stepcounter{pubno}%
+  \noindent\hangindent=1.9em\hangafter=0\llap{\makebox[1.9em][l]{\bfseries\color{head}[\thepubno]}}\fullcite{#1}\par
+  \vspace{1pt}{\hangindent=1.9em\hangafter=0\small\color{muted}\textit{Contribution:} #2\par}}
+
+\begin{document}
+
+% ============================================================== PART 1
+\cvpart{Giovanni Aric\`o}{Curriculum vitae \textperiodcentered{} November 2026}
+
+\sect{Personal information}
+\begin{tabularx}{\linewidth}{@{}p{6.3em}@{\hspace{.7em}}>{\raggedright\arraybackslash}X@{\hspace{1em}}p{6.3em}@{\hspace{.7em}}>{\raggedright\arraybackslash}X@{}}
+Name & Giovanni Aric\`o & ORCID & \href{https://orcid.org/0000-0002-2802-2928}{0000-0002-2802-2928}\\
+Position & Senior Research Fellow, INFN Bologna & Researcher ID & \href{https://www.webofscience.com/wos/author/record/ABH-3445-2020}{ABH-3445-2020}\\
+E-mail & \href{mailto:arico@bo.infn.it}{arico@bo.infn.it} & Website & \href{https://garico92.github.io/website/}{garico92.github.io/website}\\
+\end{tabularx}
+% Nationality: Italian (add date of birth / nationality here if the call asks for them)
+
+\sect{Education}
+\row{2017\,--\,2021}{\textbf{PhD in Physics}, Universidad de Zaragoza, Spain (research at the Donostia International Physics Center and CEFCA, Teruel). Qualification: Outstanding.\newline
+  Thesis: \href{https://zaguan.unizar.es/record/110751}{\emph{Cosmology with baryons: modelling the cosmic matter distribution for Large-Scale Structure analyses}}. Supervisors: Prof.\ R.\,E.\ Angulo, Dr.\ C.\ Hern\'andez-Monteagudo.}
+\row{2014\,--\,2017}{\textbf{Master's Degree in Astrophysics and Cosmology}, Universit\`a di Bologna, Italy, 110/110.}
+\row{2011\,--\,2014}{\textbf{Bachelor's Degree in Astronomy}, Universit\`a di Bologna, Italy, 109/110.}
+
+\sect{Current position}
+\row{2025\,--\,2027}{\textbf{Senior Research Fellow}, Istituto Nazionale di Fisica Nucleare (INFN), Sezione di Bologna, Italy (with Prof.\ M.\ Baldi).}
+
+\sect{Previous positions}
+\row{2022\,--\,2024}{\textbf{Postdoctoral Researcher}, Institute for Computational Science, University of Z\"urich, Switzerland (with Prof.\ A.\ Schneider and Prof.\ J.\ Stadel).}
+\row{2017\,--\,2021}{\textbf{PhD researcher}, Donostia International Physics Center, San Sebasti\'an, Spain (with Prof.\ R.\,E.\ Angulo).}
+
+\sect{Fellowships and awards}
+\row{2025}{INFN research grant (Senior Research Fellowship), Istituto Nazionale di Fisica Nucleare.}
+\row{2016}{Summer fellowship, Centro de F\'isica del Cosmos de Arag\'on (CEFCA), Teruel.}
+\row{2009}{Giovanni Schiaparelli National Award for Astronomy.}
+
+%\sect{Supervision of students and postdocs}
+%% TODO: e.g. \row{2024\,--\,now}{Co-supervision of N PhD students, University of ...}
+
+\sect{Teaching activities}
+\row{2025}{Invited lecturer, \emph{How to simulate the large-scale structure of the universe}, COLOURS cosmology school, Institut Pascal, Universit\'e Paris-Saclay.}
+\row{2016\,--\,2017}{University tutor in physics and programming, Universit\`a di Bologna.}
+
+\sect{Organisation of scientific meetings}
+\row{2023}{Local Organising Committee, Euclid Cluster Science Group meeting, Bologna (15--18 May).}
+\row{2023}{Local Organising Committee, workshop \emph{CosmoLSS -- Cosmology with the LSS}, DIPC, San Sebasti\'an (15--18 May).}
+\row{2022}{Local Organising Committee, XXVI International Astronomy Olympiad -- II IRAO, Matera (15--24 October).}
+\row{2024}{Session chair: \emph{Baryons in the Universe}, Kavli IPMU (April); \emph{Early and Late Universe Cosmology}, Paris-Saclay (November).}
+
+\sect{Institutional responsibilities and leadership}
+\row{2025\,--\,now}{Co-lead of the Euclid Joint Cosmological Key Project 4: constraining baryonic physics with Euclid DR1 data.}
+\row{2024\,--\,now}{Lead of the Baryonic Physics Work Package, Euclid Cosmological Simulations Science Working Group.}
+\row{2020\,--\,2021}{Member of the Equality Committee of the Donostia International Physics Center, which implemented the centre's first Gender Equality Plan.}
+
+\sect{Commissions of trust}
+\row{ongoing}{Referee for MNRAS, Astronomy \& Astrophysics, The Astrophysical Journal, The Open Journal of Astrophysics and JCAP (more than 20 papers).}
+
+\sect{Memberships and collaborations}
+\row{ongoing}{Euclid Consortium (leadership roles above).}
+\row{2022\,--\,2023}{Dark Energy Survey, external collaborator.}
+\row{since 2017}{BACCO simulation project (simulations and emulators of the large-scale structure).}
+\row{2020\,--\,2021}{American Physical Society Inclusion, Diversity, and Equity Alliance.}
+
+\sect{Research visits}
+\row{2026}{Institut d'Astrophysique Spatiale, Paris-Saclay (May); Institute of Astronomy, University of Cambridge (Mar--Apr).}
+\row{2025}{Donostia International Physics Center, San Sebasti\'an (July).}
+\row{2023, 2024}{Kavli IPMU, University of Tokyo (April 2023, April 2024); Beecroft Institute, University of Oxford (February 2024).}
+\row{2020}{Max-Planck-Institut f\"ur Astrophysik, Garching (October--November).}
+\row{2016}{Centro de F\'isica del Cosmos de Arag\'on, Teruel (July--August).}
+
+%\sect{Career breaks}
+%% TODO if applicable (parental leave, illness, ...), with dates.
+
+% ============================================================== PART 2
+\newpage
+\parttitle{Track record}
+\cvpart{Track record}{Giovanni Aric\`o}
+
+\sect{Summary}
+\colorbox{box}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}\vspace{3pt}
+\begin{tabularx}{\linewidth}{@{\hspace{4pt}}XXXXX@{}}
+  {\Large\bfseries\color{head}30+} & {\Large\bfseries\color{head}9} & {\Large\bfseries\color{head}2500+} & {\Large\bfseries\color{head}19} & {\Large\bfseries\color{head}50+}\\
+  {\small refereed papers} & {\small as first or corresp.\ author} & {\small citations} & {\small h-index} & {\small talks and seminars}\\
+\end{tabularx}\vspace{2pt}
+{\hspace{4pt}\footnotesize\color{muted}Source: NASA ADS, November 2026. Journals: MNRAS, A\&A, JCAP, OJAp, Open Research Europe. Complete list: \href{https://garico92.github.io/website/publications/}{garico92.github.io/website/publications}.}\vspace{3pt}
+\end{minipage}}
+
+\sect{Selected publications (10)}
+{\small\color{muted}Bold: my name. [1]--[8]: first or corresponding author.\par}
+\contrib{Burger2025}{corresponding author.} % TODO: one line on what I did in this paper
+\contrib{Arico2024}{conceived the extension of baryonification to gas pressure and the tSZ effect, built the model, carried out the analysis and wrote the paper.}
+\contrib{Arico2023}{designed and implemented a new weak-lensing pipeline based on an ensemble of linear and non-linear emulators; first analysis of DES~Y3 cosmic shear down to small scales, constraining cosmology and baryons together; analysis and writing.}
+\contrib{Chen2023}{design of the project with the Dark Energy Survey, using my baryonic model and emulators on the small scales left out of the official analysis; part of the analysis and of the writing.}
+\contrib{Arico2021}{designed and trained neural-network emulators of Boltzmann solvers and Lagrangian perturbation theory; analysis and writing.}
+\contrib{Arico2020b}{built the first baryonic model reproducing both the power spectrum and the bispectrum of hydrodynamical simulations; analysis and writing.}
+\contrib{Arico2020c}{developed a neural-network emulator of baryonic effects on the matter power spectrum (released in BACCOemu); analysis and writing.}
+\contrib{Arico2020a}{designed and implemented the framework of rescaled $N$-body simulations and baryonification at the core of my later work; analysis and writing.}
+\contrib{Grandis2023}{co-led the analysis of cluster gas and stellar fractions with my baryonification model, constraining 6 of its 7 parameters; design of the project, part of the analysis and of the writing.}
+\contrib{Angulo2020}{design of the project and infrastructure work in the BACCO simulation project (baryons and dark energy); discussions and editing.}
+% Contribution statements condensed from 7_selected_publications.tex and publication_list.tex;
+% adapt the wording to the call. [1] still needs a sentence.
+
+\sect{Invited presentations (selection of 50+)}
+\begin{itemize}
+  \item Invited lecturer, COLOURS cosmology school, Institut Pascal, Paris-Saclay, June 2025.
+  \item Invited plenary talk and session chair, \emph{Early and Late Universe Cosmology}, Universit\'e Paris-Saclay, November 2024.
+  \item Invited talk and session chair, \emph{Baryons in the Universe}, Kavli IPMU, Tokyo, April 2024.
+  \item Invited cosmology seminar, Beecroft Institute for Particle Astrophysics and Cosmology, University of Oxford, February 2024.
+  \item Invited seminar, CosKASI Early Career Researcher series, Korea Astronomy and Space Science Institute, October 2023.
+  \item Invited expert, panel \emph{The State of $S_8$ in 2023}, Cosmology from Home, July 2023.
+  \item Invited plenary talk, Cosmology from Home, July 2022.
+  \item Invited seminars: ICS, University of Z\"urich (2022); ICCUB, Barcelona (2021); MPA Garching (2020).
+\end{itemize}
+{\small\color{muted}Complete list: \href{https://garico92.github.io/website/conferences/}{garico92.github.io/website/conferences}; recordings: \href{https://garico92.github.io/website/talks/}{garico92.github.io/website/talks}.\par}
+
+\sect{Competitive computing resources}
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l@{\hspace{.8em}}X@{\hspace{.8em}}r@{}}
+\toprule
+\textbf{Role} & \textbf{Project} & \textbf{Hours}\\
+\midrule
+PI & Euclid Emulator 3 simulation project, Alps (CSCS, Switzerland) & 72\,M core\,h\\
+PI & MareNostrum 5 (BSC), AECT-2025-2-0044, \emph{Constraining cosmology and astrophysics with emulators of the large-scale structure of the universe} & 6.0\,M CPU\,h\\
+Co-PI & MareNostrum (BSC), AECT-2022-1-0025, \emph{Towards constraining neutrino mass from galaxy clustering measurements} & 2.5\,M CPU\,h\\
+Coordinator & Leonardo (CINECA), EuroHPC EHPC-EXT-2025E02-074, \emph{Cosmological inference of the Dark Universe with ESA Euclid} & 3.8\,M CPU\,h\\
+Team member & MareNostrum 5 (BSC), AECT-2026-1-0010, \emph{Euclid Cosmology: Cosmic Shear beyond average} & 9.4\,M CPU\,h\\
+Team member & MareNostrum (BSC), AECT-2019-2-0012, \emph{Numerical simulations of the large-scale structure in the Universe} & 7.2\,M CPU\,h\\
+\bottomrule
+\end{tabularx}}
+
+\sect{Software, data and outreach}
+\begin{itemize}
+  \item \textbf{BACCOemu} --- public neural-network emulators of the linear, non-linear and baryonic matter power spectrum (\href{https://baccoemu.readthedocs.io}{documentation}, Astrophysics Source Code Library).
+  \item Outreach films and images from my MareNostrum~5 simulations, free to reuse under CC BY-NC 4.0 (\href{https://garico92.github.io/website/media/}{Media page}).
+  \item Speaker at the public evening \emph{Arriva il professorone}, with live drawings by a cartoonist, Milan (2026); invited panellist, public event \emph{Climate, Astronomy, and Extreme events}, Reggio Calabria (2023); scientific collaborator of the inclusive astronomy exhibition STR{\O}M, San Sebasti\'an (2023); jury member, XXVI International Astronomy Olympiad (II IRAO), Matera (2022).
+  \item Outreach in primary schools, observatories and planetaria, hospitals and astronomy events.
+\end{itemize}
+
+\end{document}

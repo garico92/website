@@ -1,0 +1,85 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Complete publication list of Giovanni Aricò — latexmk -pdf complete_publication_list.tex
+%
+% The three groups below are also read by scripts/cv_publications.py to label the
+% papers on the website (data/publications.yaml): keep the \textbf{...} group titles
+% "First or corresponding author", "Second author or major contributions",
+% "Other publications" and "In publication", and one \fullcite{key} per paper.
+% Same style as the CV: cv.cls + cv-biblatex.tex.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+\usepackage[top=1.6cm, bottom=1.7cm, left=1.9cm, right=1.9cm, footskip=.8cm]{geometry}
+\def\cvmaxnames{8}\def\cvminnames{3}
+\input{cv-biblatex}
+\usepackage{hyperref}
+\usepackage{lastpage}
+\makeatletter
+\def\ps@cvfoot{\def\@oddhead{}\def\@evenhead{}%
+  \def\@oddfoot{\hfil\footnotesize\sffamily\color{cvmuted}Giovanni Aric\`o \textperiodcentered{} Publication list \textperiodcentered{} \thepage/\pageref*{LastPage}}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{cvfoot}
+
+% numbered entries, newest first within each group
+\newcounter{pub}
+\newcommand{\pubitem}[1]{\item[\stepcounter{pub}{\sffamily\small\color{cvmuted}\thepub.}] \fullcite{#1}}
+\newenvironment{publist}{\begin{itemize}[leftmargin=2.1em, labelsep=.6em, itemsep=.45\baselineskip, align=right]\small}{\end{itemize}}
+
+\begin{document}
+
+\cvheader{Giovanni Aric\`o}
+  {Publication list}
+  {\cvcontact{\faEnvelope[regular]}{arico@bo.infn.it}{mailto:arico@bo.infn.it}%
+   \cvcontact{\faOrcid}{0000-0002-2802-2928}{https://orcid.org/0000-0002-2802-2928}%
+   \cvcontact{\faGraduationCap}{Google Scholar}{https://scholar.google.com/citations?user=vjSA_X0AAAAJ}%
+   \cvcontact{\faIdBadge[regular]}{Web of Science}{https://www.webofscience.com/wos/author/record/ABH-3445-2020}%
+   \cvcontact{\faGlobe}{garico92.github.io/website/publications}{https://garico92.github.io/website/publications/}}
+
+Refereed papers in international journals. More than 30 papers, 9 as first or corresponding author; over 2500 citations, h-index 19 (NASA ADS). My name is in bold; titles link to the journal version.
+
+\cvsection{\textbf{First or corresponding author}}
+\begin{publist}
+  \pubitem{Burger2025}
+  \pubitem{Arico2024}
+  \pubitem{Arico2023}
+  \pubitem{Chen2023}
+  \pubitem{Arico2021}
+  \pubitem{Arico2020c}
+  \pubitem{Arico2020b}
+  \pubitem{Arico2020a}
+  \pubitem{Ibanez2020}
+\end{publist}
+
+\cvsection{\textbf{Second author or major contributions}}
+\begin{publist}
+  \pubitem{Zennaro2024}
+  \pubitem{Monteagudo2025}
+  \pubitem{Ondaro2025}
+  \pubitem{Garcia2024}
+  \pubitem{Grandis2023}
+  \pubitem{Angulo2020}
+  \pubitem{Contreras2020}
+\end{publist}
+
+\cvsection{\textbf{Other publications}}
+\begin{publist}
+  \pubitem{CHM2025}
+  \pubitem{EuclidOverview2024}
+  \pubitem{Zennaro2023}
+  \pubitem{Pellejero2023}
+  \pubitem{Contreras2023}
+  \pubitem{Pellejero2022}
+  \pubitem{Lopez2022}
+  \pubitem{Ondaro2021}
+  \pubitem{Monteagudo2020}
+  \pubitem{Zennaro2019}
+\end{publist}
+
+% \cvsection{\textbf{In publication}}
+% \begin{publist}
+%   \pubitem{key}
+% \end{publist}
+
+\end{document}

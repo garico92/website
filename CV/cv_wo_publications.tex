@@ -1,0 +1,198 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% I wanted a more consistent way of creating CVs/resumes,
+% so I made a few environments for adding content.
+% There's {education}, {research_exp}, and {employment}.
+% They take certain arguments, such as start and end dates,
+% which are automatically placed into position on the
+% document. Use a separate instance of each for each item
+% on your CV.
+% Publications are rendered with \fullcite, which pulls
+% bibtex items from references.bib.
+%
+% Published by Hannah W Richards
+% Creative Commons CC BY 4.0 License
+% Originally published September 2019
+% Revised March 2020
+% Revised November 2020
+%
+% hannah.willow.richards@gmail.com
+% Please use this template as you wish, and feel free to
+% send me an email if you were able to put it to good use!
+% I always like to hear from people. If you modify and
+% republish the template, please attribute me.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+\usepackage[top=0.75in, left=1.0in, right=1.0in, bottom=1.25in]{geometry}
+\usepackage[style=authoryear,sorting=nyt,maxcitenames=7,maxbibnames=7,uniquelist=false,hyperref=true]{biblatex}
+\usepackage{hyperref}
+
+% You can place bibtex citatinos for your publications in the references.bib file, which is called here. You can download bibtex citations for your publications so that you don't have to type all the information in for each one.
+\addbibresource{references.bib}
+
+\begin{document}
+	\begin{center}
+%	    \textit{R\'esum\'e}\\
+        \textit{Curriculum Vitae}\\
+		{\Large \textbf{Giovanni Aric\`o}\par}
+	%	Pronouns: he or they\\
+		arico.giovanni.92@gmail.com\\
+		(+39) 3293350497
+	\end{center}
+	\vspace{-0.15in}
+	\rule{\textwidth}{1pt}
+	\vspace{0.05in}
+
+
+	\rule{0.1\textwidth}{1pt} \textbf{\large Education} \\
+	
+	\begin{phd}{2017}{}{Physics}\end{phd}
+	\textbf{Institution}: Donostia International Physics Center, Donostia \& Universidad de Zaragoza, Spain;\\ 
+	\textbf{Research Plan:} Maximising the information from next generation surveys;\\
+	\textbf{Supervisors:} Prof. Dr. Raul E. Angulo, Dr. Carlos Hern\'andez-Monteagudo;\\
+% 	\textbf{Tutor:} Prof. Dr. Theopisti Dafne;
+	
+	\vspace{0.1in}
+	
+	\begin{degree}{2014}{2017}{Master}{Astrophysics and Cosmology}\end{degree}
+	\textbf{Institution}: Universit\`a Alma Mater Studiorum, Bologna, Italy\\
+	\textbf{Thesis}: "Testing the methods to reconstruct and model the Baryonic Acoustic Oscillations of different
+     tracers using N-body simulations" (\url{http://amslaurea.unibo.it/13167/});\\
+    \textbf{Supervisors:} Prof. Dr. Lauro Moscardini, Dr. Federico Marulli, Dr. Alfonso Veropalumbo; \\
+    \textbf{Final mark}: 110/110;
+	
+	\vspace{0.1in}
+	
+	\begin{degree}{2011}{2014}{Bachelor}{Astronomy}\end{degree}
+	\textbf{Institution}: Universit\`a Alma Mater Studiorum, Bologna, Italy;\\
+	\textbf{Thesis}: "Materia degenere: fisica e applicazioni astrofisiche", (\url{http://amslaurea.unibo.it/7393/}); \\
+	\textbf{Supervisor}: Prof. Dr. Daniele Dallacasa;\\
+	\textbf{Final mark}: 109/110;
+	
+	\vspace{0.2in}
+	
+	\rule{0.1\textwidth}{1pt} \textbf{\large Research}\\
+	
+	\begin{research}{2020}{}{Galaxy cluster pressure and gravitational potential energy}\end{research}
+	\textbf{Institution}: Max Planck Institut f\"ur Astrophysik, Garching bei M\"unchen, Germany;\\
+	\textbf{Advisor}: Prof. Dr. Eiichiro Komatsu;\\
+	
+    In this on-going project, I am investigating the connection between the gas pressure and the gravitational potential energy of galaxy clusters. To do so, I am analysing the Magneticum, a suite of magneto-hydrodynamic cosmological simulations.
+
+    \vspace{0.1in}
+	
+	 \begin{research}{2017}{2020}{BACCO Simulation Project}\end{research}
+	\textbf{Institution}: Donostia International Physics Center, Donostia/San Sebastian, Spain;\\
+	\textbf{Advisor}: Prof. Dr. Raul E. Angulo;\\
+	
+    I have contributed in building a Python/C/Cython a library which provides accurate predictions for the distribution of mass, galaxies, and gas, by applying cosmology scaling algorithms. My specific focus has been on models of baryons and dark energy in the Large-Scale-Structure 2- and 3- point statistic.
+
+    \vspace{0.1in}
+    
+	\begin{research}{2019}{2020}{Iterative likelihood emulator}\end{research}
+	\textbf{Institution}: Donostia International Physics Center, Donostia/San Sebastian, Spain;\\
+	\textbf{Advisor}: Prof. Dr. Raul E. Angulo;\\
+	
+    Cosmology inference can be very prohibitive when dealing with computational expensive likelihoods. I have contributed to the design and implementation of an iterative emulation scheme which allows to speed-up a MCMC analysis by a factor of  100.  
+    
+     \vspace{0.1in}
+	
+    \begin{research}{2018}{2019}{Constraints on cosmology with angular redshift fluctuations}\end{research}
+    \textbf{Institution}: Centro de F\'isica del Cosmo de Arag\'on, Teruel, Spain;\\
+	\textbf{Advisors}:  Dr. Carlos Hern\'andez-Monteagudo, Prof. Dr. Raul E. Angulo;\\
+	
+    In this project, I have contributed in the analysis that shows that a recently proposed observable, the angular redshift fluctuations (ARF), provides competitive constraints on gravity and cosmology. As a technical contribution, I have implemented an optimised a python algorithm for predicting the power spectrum of ARF as a function of cosmology. 
+	
+	 \vspace{0.1in}
+
+	\begin{research}{}{2016}{Analysis of galaxy clustering with J-PLUS}\end{research}
+	\textbf{Institution}: Centro de F\'isica del Cosmo de Arag\'on, Teruel, Spain;\\
+	\textbf{Advisors}:  Dr. Carlos Hern\'andez-Monteagudo, Prof. Dr. Raul E. Angulo;\\
+	
+    In this summer project, I have contributed in the development of the pipeline for the analysis of a local galaxy survey, J-PLUS. My main focus has been in investigating systematic errors, such as stellar contamination, star density, seeing, signal-to-noise ratio, atmospheric conditions.
+
+    \vspace{0.2in}
+	
+    \rule{0.1\textwidth}{1pt} \textbf{\large Presentations} \\
+    \begin{itemize}
+    \item Cosmology seminar at Max Planck Institut f\"ur Astrophysik of Garching, \textit{3/11/2020};
+    \item Talk at Astro-Cosmo Journal Club Center for Theoretical Physics Polish Academy of Science, Warsaw,  \textit{3/11/2020};
+    \item Talk at "IntraScienceTaskforce:NonLinear" Euclid Working Group, \textit{12/06/2020};
+    \item Talk at "Euclid Consortium Meeting 2020", Barcelona, \textit{04-08/05/2020};
+    \item Invited speaker, chair and discussion leader at “Mock Innsbruck” workshop, Innsbruck, Austria, \textit{09-14/03/2020};
+    \item Talk in Weak-Lensing Simulation Group of Euclid, Barcelona, \textit{19-22/11/2019}; 
+    \item Poster in “Dark Matera” conference, Matera, Italy, \textit{01-07/09/2019};
+    \item Talk at Zaragoza University PhD Students Day, \textit{26/06/2019};
+    % \item Talk at Zaragoza University, \textit{30/11/2018};
+    \end{itemize}
+    \vspace{0.2in}
+    
+     \rule{0.1\textwidth}{1pt} \textbf{\large Conferences and Worskhops}\\
+    \begin{itemize}
+    \item “Mock Innsbruck” workshop, Innsbruck \textit{09-14/03/2020};
+    \item "Euclid Consortium Meeting 2020", Barcelona (online), \textit{04-08/05/2020};
+    \item “Dark Matera” conference, Matera \textit{01-07/09/2019}  \textit{3/11/2020};
+    \item MPA Summer School on Large Scale Structure, Berlin, \textit{23-27/07/2018};
+    \item VI Meeting on Fundamental Cosmology, Granada, \textit{28-39/05/2018};
+    \item CosmoStat - Statistical Challenges in 21st Century Cosmology, Valencia, \textit{22-25/05/2018};
+    \item ADA IX, Valencia, \textit{20-22/05/2018};
+    \item Cosmology School in the Canary Islands, Fuerteventura, \textit{18-22/09/2017};
+    \item Fundamental Cosmological Meeting, Teruel, \textit{11-13/09/2017}
+    % \item Astronomy winter school in INAF - Istituto di Astrofisica Spaziale e Fisica Cosmic - Roma Tor Vergata, Rome, \textit{2009};  
+
+    \end{itemize}
+    \vspace{0.2in}
+
+     \rule{0.1\textwidth}{1pt} \textbf{\large Technical experience}\\
+    
+    \textit{Operative Systems}\\
+	Linux, Mac OS, Windows;\\
+
+	\vspace{0.05in}
+	\textit{Programming languages}\\
+	Python, C/C++, Fortran, SQL, IDL, Julia (beginner);
+	
+	\vspace{0.05in}
+	\textit{Software}\\
+    MPI/OpenMP, TensorFlow/Keras, \LaTeX, Gadget, CLASS/CAMB, Healpix,\\
+    Matplotlib, numpy, scipy, IRAF, CASA; \\
+	
+	\vspace{0.05in}
+	Experience with several supercomputer facilities, from small to medium-large computer clusters; 
+	\vspace{0.2in}
+
+    \rule{0.1\textwidth}{1pt} \textbf{\large Languages}\\
+     
+    Italian (mother tongue), English (proficient user), Spanish (proficient user); \\%, Sicilian (proficient user)\\
+    \vspace{0.2in}
+
+     \rule{0.1\textwidth}{1pt} \textbf{\large Memberships and Professional Activities}\\
+    \begin{itemize}
+    \item Reviewer for Monthly Notices of the Royal Astronomical Society;
+    \item Various outreach activities in primary schools and astronomical observatiories/planetaria;
+    \item Member of the Euclid Consortium, collaborating in Weak-Lensing Simulation and IntraScienceTaskforce:NonLinear working packages; 
+    \item Member of Equality Committee of the Donostia International Physics Center,
+    who implemented the first Gender Equality Plan in the center;
+    \item Member of the American Physical Society Inclusion, Diversity, and Equity Alliance; 
+    \end{itemize}
+    
+    \vspace{0.2in}
+    
+    \rule{0.1\textwidth}{1pt} \textbf{\large Honors and Awards}\\
+    \begin{itemize}
+    \item Two times Italian Astronomy Olympiads winner, editions of 2007 and 2009;
+    \item Winner of the "Schiaparelli National Award" for Astronomy in 2009;
+    \item Member of the Italian team in the XII and XIV International Astronomy Olympiads (IAO);
+    \end{itemize}
+    
+    %  \vspace{0.2in}
+    
+    % \rule{0.1\textwidth}{1pt} \textbf{\large References contacts}\\
+    % \begin{itemize}
+    % \item Prof. Dr. Raul E. Angulo (reangulo@gmail.com, +34 635123735 );
+    % \item Dr. Carlos Hernández-Monteagudo (carlos.hernandez.monteagudo@iac.es, +34 619 224983);
+    % \item Prof. Dr. Eiichiro Komatsu (komatsu@mpa-garching.mpg.de, +49-89-30000-2208);
+    % \item Prof. Dr. Dragan Huterer (huterer@umich.edu, );
+    % \end{itemize}
+\end{document}

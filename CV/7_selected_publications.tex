@@ -1,0 +1,84 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% I wanted a more consistent way of creating CVs/resumes,
+% so I made a few environments for adding content.
+% There's {education}, {research_exp}, and {employment}.
+% They take certain arguments, such as start and end dates,
+% which are automatically placed into position on the
+% document. Use a separate instance of each for each item
+% on your CV.
+% Publications are rendered with \fullcite, which pulls
+% bibtex items from references.bib.
+%
+% Published by Hannah W Richards
+% Creative Commons CC BY 4.0 License
+% Originally published September 2019
+% Revised March 2020
+% Revised November 2020
+%
+% hannah.willow.richards@gmail.com
+% Please use this template as you wish, and feel free to
+% send me an email if you were able to put it to good use!
+% I always like to hear from people. If you modify and
+% republish the template, please attribute me.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+
+
+\usepackage[top=0.75in, left=1.0in, right=1.0in, bottom=1.25in]{geometry}
+\usepackage[style=authoryear,sorting=nyt,maxcitenames=7,maxbibnames=7,minbibnames=2,mincitenames=2,uniquelist=false,hyperref=true]{biblatex}
+\usepackage{hyperref}
+\usepackage{dirtytalk}
+
+% You can place bibtex citatinos for your publications in the references.bib file, which is called here. You can download bibtex citations for your publications so that you don't have to type all the information in for each one.
+\addbibresource{references.bib}
+
+\begin{document}
+	\begin{center}
+%	    \textit{R\'esum\'e}\\
+        \textit{Selected Publication list}\\
+		{\Large \textbf{Giovanni Aric\`o}\par}
+	%	Pronouns: he or they\\
+		%arico.giovanni.92@gmail.com\\
+		%(+39) 3293350497
+	\end{center}
+	\vspace{-0.15in}
+	\rule{\textwidth}{1pt}
+	\vspace{0.05in}
+
+    
+    \begin{itemize}
+
+        \item \fullcite{Arico2020a}; \\
+
+        In this paper, I designed and implemented a novel theoretical framework, which exploits high-resolution $N$-body simulations post-processed with an innovative scaling cosmology algorithm, coupled with a new and performant \textit{baryonification} to model baryonic physics. I demonstrated that this framework achieves unprecedented accuracy when simultaneously describing nonlinear cosmology and astrophysics in the large-scale structure of the Universe. The same theoretical framework is the basis of many subsequent works, and at the heart of my CNRS research proposal.  
+
+
+        \item \fullcite{Arico2020c};\\ 
+
+        I exploited recent advances in machine learning and GPUs to develop a deep neural network as an \textit{emulator} capable of accelerating predictions of $N$-body simulations and baryonic models by orders of magnitude. This breakthrough enables the direct use of computationally intensive simulations in data analyses, allowing for an optimisation of the cosmology information from modern sky surveys. The strategies and technical machinery used in this paper will be paramount for my proposal, where I will extend this technique to build emulators for multiple probes in a unified analysis.
+
+        \item \fullcite{Chen2023};\\ 
+        I collaborated with the Dark Energy Survey (DES), the largest stage III survey, exploiting my theoretical framework to analyse the small-scale data that were discarded in the official DES analysis, because of the lack of a reliable theoretical model on those scales. I managed to place extremely interesting constraints on baryonic processes, while learning how to perform data analyses working with large collaborations.  
+
+        \item \fullcite{Arico2023};\\ 
+
+        I developed a completely new weak lensing pipeline, achieving the highest accuracy to date by leveraging an ensemble of linear and nonlinear emulators. Using this pipeline, I analysed DES data constraining simultaneously cosmology and astrophysics for the first time, including small-scale cosmic shear data discarded in the official analysis. The results aligned with Planck’s CMB measurements, demonstrating how accurate modelling can resolve longstanding cosmological tensions. This work highlights the potential of my novel approach, which I aim to extend by incorporating new cosmological probes and higher-order statistics.
+        
+        \item \fullcite{Arico2020b};\\ 
+
+        In this paper, I built the first baryonic model capable of flexibly reproducing higher-order statistics of baryonic processes in the large-scale structure of the Universe, specifically the bispectrum. I demonstrated that the bispectrum contains crucial information about astrophysical processes such as the feedback from supermassive black holes. This key result paves the way for joint analyses combining standard and higher-order statistics, enhancing the constraining power of future surveys, as included in my proposal. 
+
+        \item \fullcite{Grandis2023};\\ 
+
+        I co-led this analysis of multi-wavelength observations of gas and stellar mass fractions and gas density profiles in a large sample of galaxy clusters. I exploited my novel baryonic model and constrained 6 out of its 7 astrophysical parameters, compared to only 1 parameter constrained by DES cosmic shear alone. These results showcase the potential of ancillary datasets to improve cosmology and astrophysics inference, by providing crucial prior information on baryonic processes. 
+
+        
+        \item \fullcite{Arico2024};\\ 
+
+        In this paper, I extended for the first time \textit{baryonification} approaches to model the thermal Sunyaev-Zel’dovich effect, a powerful probe of cosmic gas distribution and thermodynamical state. My model accurately describes the gas electron pressure and its cross-correlation with matter density at unprecedented small scales. This work demonstrates how the framework based on $N$-body simulations and post-processed baryonification can be naturally extended to model the thermodynamical properties of cosmic gas. The ability to flexibly model diverse cosmological probes with exceptional accuracy across a wide range of scales is a central pillar of my research proposal.
+        
+    \end{itemize}
+   
+\end{document}

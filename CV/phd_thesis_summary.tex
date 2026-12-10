@@ -1,0 +1,100 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% I wanted a more consistent way of creating CVs/resumes,
+% so I made a few environments for adding content.
+% There's {education}, {research_exp}, and {employment}.
+% They take certain arguments, such as start and end dates,
+% which are automatically placed into position on the
+% document. Use a separate instance of each for each item
+% on your CV.
+% Publications are rendered with \fullcite, which pulls
+% bibtex items from references.bib.
+%
+% Published by Hannah W Richards
+% Creative Commons CC BY 4.0 License
+% Originally published September 2019
+% Revised March 2020
+% Revised November 2020
+%
+% hannah.willow.richards@gmail.com
+% Please use this template as you wish, and feel free to
+% send me an email if you were able to put it to good use!
+% I always like to hear from people. If you modify and
+% republish the template, please attribute me.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass{cv}
+
+%\newcommand{\mnras}{Monthly Notices of the Royal Astronomical Society}
+
+\usepackage[top=0.75in, left=0.75in, right=0.75in, bottom=0.75in]{geometry}
+\usepackage[style=authoryear,sorting=nyt,maxcitenames=7,maxbibnames=7,uniquelist=false,hyperref=true]{biblatex}
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+\usepackage{dirtytalk}
+\usepackage[export]{adjustbox}
+\usepackage{multicol}
+% You can place bibtex citations for your publications in the references.bib file, which is called here. You can download bibtex citations for your publications so that you don't have to type all the information in for each one.
+\addbibresource{references.bib}
+
+\begin{document}
+	\begin{center}
+%	    \textit{R\'esum\'e}\\
+        \textit{PhD thesis summary}\\
+		{\Large \textbf{Giovanni Aric\`o}\par}
+	%	Pronouns: he or they\\
+		%(+39) 3293350497
+        %\includegraphics[width=.15\textwidth]{passport_picture.jpg}
+	\end{center}
+
+	\vspace{-0.15in}
+	\rule{\textwidth}{1pt}
+	\vspace{0.05in}
+
+	
+	\begin{phd}{2017}{2021}{Physics}\end{phd}
+	\textbf{Institution}s: Universidad de Zaragoza, Spain;\\ 
+        Donostia International Physics Center, Donostia;\\ 
+        Centro de F\'isica del Cosmo de Arag\'on, Teruel;\\ 
+	\textbf{Thesis title:} Cosmology with baryons: modelling the cosmic matter distribution for Large-Scale Structure analyses (\href{https://zaguan.unizar.es/record/110751#}{link});\\
+	\textbf{Supervisors:} Prof. Dr. Raul E. Angulo, Dr. Carlos Hern\'andez-Monteagudo;\\
+	\textbf{Qualification}: Outstanding; \\
+	\textbf{Jury:} Prof. Dr. Ian McCarthy (Liverpool University); Prof. Dr. Nora Elisa Chisari (Utrecht University); Prof. Dr. Joachim Harnois-Deraps (Newcastle University);
+	\vspace{0.1in}
+
+    	\begin{center} 
+        \textbf{Abstract}
+	\end{center}
+
+The interplay between gravitational and hydrodynamical forces in shaping the structure of
+the Universe is complex and still largely unknown. Gravitational forces are dominant on large
+scales, where the density perturbations are small and thus describable by linear-order solutions
+of the Boltzmann equations. However, on small scales, non-linearities arise, and therefore
+analytical approaches break down. The gas is furthermore perturbed by hydrodynamical
+forces, and several astrophysical processes take place. Galaxy formation triggers supernovae
+explosions and energy injection from accreting supermassive black holes, perturbing the mass
+distribution and reshaping the gravitational potential, causing subsequently a back-reaction
+on the collision-less dark matter. The lack of accurate modelling of such baryonic processes
+is one of the main sources of uncertainties in Large Scale Structure analyses, and its impact
+is expected to dramatically increase in the next observational campaigns planned.
+In this thesis, we develop a framework to consistently model the spatial distribution
+and time evolution of dark matter, gas, and galaxies, in the Large Scale Structure of the
+universe. The core of our framework is given by large, high-resolution N-body simulations,
+which ensure robust modelling of non-linearities on small scales, and accurate predictions
+on large scales. In a post-processing phase, we displace the particles in our simulations
+to explore different cosmological and baryonic scenarios, by combining two state-of-the-art
+algorithms: cosmology-rescaling and baryon correction model. We implement extended and
+optimised versions of these algorithms, to reach the accuracy required by next-generation
+surveys, and we systematically test them, both separately and jointly. Finally, we use modern
+machine learning techniques, and specifically artificial neural networks, trained to learn
+the connections between cosmological and astrophysical parameters and relevant summary
+statistics of the cosmic matter field, as measured in our simulations. In this way, our
+predictions can be delivered at a negligible computational cost, and the linear, nonlinear
+and baryonic contributions can be computed separately. Our neural network emulators are
+publicly available and can be easily incorporated into a weak lensing pipeline. By using
+our framework, the modelling of the cosmic matter field can be extended to unprecedentedly
+small scales, in a highly accurate and flexible fashion, and additionally with a consistent
+speeding-up in the computational time. We expect that the techniques developed and the
+results presented here will be useful for a broad range of applications in Large Scale Structure
+analyses, and in particular in the exploitation of weak lensing and galaxy surveys.
+
+\end{document}

@@ -1,0 +1,194 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Alternative layout A — two-page CV for the website ("Download CV").
+%   latexmk -pdf cv_web.tex      (pdflatex + biber)
+%
+% Two columns: a tinted sidebar (photo, contact, key numbers, skills, languages)
+% and a main column (profile, positions, education, leadership, selected papers
+% and talks). Sans-serif, the website's indigo, clickable everywhere.
+% Content mirrors main.tex: when you update one, update the other.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default,semibold]{sourcesanspro}
+\usepackage{microtype}
+\usepackage[top=1.25cm, bottom=1.1cm, left=1.1cm, right=1.3cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx, tikz, eso-pic, paracol, enumitem, tabularx, fontawesome5, needspace}
+
+\definecolor{accent}{HTML}{4338CA}      % indigo-700
+\definecolor{accentlight}{HTML}{6366F1} % indigo-500
+\definecolor{ink}{HTML}{1F2330}
+\definecolor{muted}{HTML}{5B6170}
+\definecolor{side}{HTML}{EEF0FB}        % sidebar tint
+\color{ink}
+
+\def\cvmaxnames{4}\def\cvminnames{2}
+\input{cv-biblatex}
+\renewcommand*{\bibfont}{\footnotesize}
+\usepackage[colorlinks, urlcolor=accent, linkcolor=accent, pdfauthor={Giovanni Aric\`o}, pdftitle={Giovanni Aric\`o -- CV}]{hyperref}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist{nosep, leftmargin=1em, itemsep=2pt}
+\setlist[itemize]{label={\color{accentlight}\scriptsize\raisebox{.15ex}{$\bullet$}}}
+
+% sidebar background on every page
+\newlength{\sidew}\setlength{\sidew}{6.35cm}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\color{side}\rule{\sidew}{\paperheight}}}
+\columnratio{0.272}
+\setlength{\columnsep}{1.25cm}
+
+% ---- building blocks
+\newcommand{\sidehead}[1]{\par\addvspace{11pt}{\sffamily\bfseries\scriptsize\color{accent}\textls[120]{\MakeUppercase{#1}}}\par\vspace{4pt}}
+\newcommand{\mainhead}[1]{\par\addvspace{10pt}\needspace{4\baselineskip}%
+  {\large\bfseries\color{accent}#1}\par\vspace{1pt}{\color{accent!25}\rule{\linewidth}{.6pt}}\par\vspace{3pt}}
+\newcommand{\contact}[3]{\makebox[1.25em][l]{\color{accent}#1}\href{#3}{\color{ink}#2}\par\vspace{2.5pt}}
+\newcommand{\stat}[2]{\begin{minipage}[t]{.48\linewidth}\raggedright{\Large\bfseries\color{accent}#1}\\[-1pt]{\scriptsize\color{muted}#2}\end{minipage}}
+\newcommand{\tag}[1]{\tikz[baseline=(t.base)]\node[fill=white, draw=accent!25, rounded corners=5pt, inner sep=2.2pt, inner xsep=4pt, font=\scriptsize](t){#1};}
+% \entry{dates}{title}{place}{details}
+\newcommand{\entry}[4]{\par\addvspace{4pt}%
+  \begin{tabularx}{\linewidth}{@{}p{4.6em}@{\hspace{.8em}}X@{}}
+    {\small\leavevmode\color{muted}#1} & {\bfseries #2}\ifx\relax#3\relax\else\newline{\small #3}\fi
+       \ifx\relax#4\relax\else\newline{\footnotesize\color{muted}#4}\fi
+  \end{tabularx}\par}
+\newcommand{\level}[2]{#1\hfill{\scriptsize\color{muted}#2}\par\vspace{2pt}}
+
+\begin{document}
+\begin{paracol}{2}
+% =============================================================== sidebar
+\begin{center}
+\begin{tikzpicture}
+  \clip (0,0) circle (1.9cm);
+  \node at (0,0) {\includegraphics[width=3.8cm]{photo_square.jpg}};
+\end{tikzpicture}
+\end{center}
+
+\sidehead{Contact}
+{\small
+\contact{\faEnvelope[regular]}{arico@bo.infn.it}{mailto:arico@bo.infn.it}
+\contact{\faMapMarker*}{INFN, Bologna, Italy}{https://www.bo.infn.it/}
+\contact{\faGlobe}{garico92.github.io/website}{https://garico92.github.io/website/}
+\contact{\faOrcid}{0000-0002-2802-2928}{https://orcid.org/0000-0002-2802-2928}
+\contact{\faGraduationCap}{Google Scholar}{https://scholar.google.com/citations?user=vjSA_X0AAAAJ}
+\contact{\faIdBadge[regular]}{Web of Science}{https://www.webofscience.com/wos/author/record/ABH-3445-2020}
+\contact{\faGithub}{garico92}{https://github.com/garico92}
+\contact{\faLinkedin}{LinkedIn}{https://www.linkedin.com/in/giovanni-aric\%C3\%B2-8832684a/}
+}
+
+\sidehead{In numbers}
+\stat{30+}{refereed papers}\hfill\stat{9}{first or corresponding}\par\vspace{6pt}
+\stat{2500+}{citations (ADS)}\hfill\stat{19}{h-index (ADS)}\par\vspace{6pt}
+\stat{50+}{talks \& seminars}\hfill\stat{100\,M}{CPU hours in HPC projects}\par
+
+\sidehead{Research interests}
+\raggedright
+\tag{Large-scale structure} \tag{Weak lensing} \tag{Baryonic feedback} \tag{$N$-body simulations} \tag{Emulators} \tag{Machine learning} \tag{Bayesian inference} \tag{Dark energy} \tag{Modified gravity}\par
+
+% =============================================================== main column
+\switchcolumn
+{\fontsize{26}{28}\selectfont\bfseries Giovanni Aric\`o\par}
+\vspace{3pt}
+{\large\color{accent}Senior Research Fellow \textperiodcentered{} INFN Bologna\par}
+\vspace{7pt}
+{\small I am a computational cosmologist working on the large-scale structure of the Universe. I study the nature of dark matter and dark energy, test General Relativity on the largest scales, and model how galaxy formation reshapes the matter distribution. I build non-linear models that combine $N$-body simulations, astrophysical models (\emph{baryonification}) and neural-network emulators, and use them in Bayesian analyses of surveys such as Euclid and DES.\par}
+
+\mainhead{Research positions}
+\entry{2025\,--\,27}{Senior Research Fellow}{INFN, Bologna, Italy}{Large-scale structure, modified gravity, baryonic physics, $N$-body simulations \textperiodcentered{} with M.\ Baldi}
+\entry{2022\,--\,24}{Postdoctoral Researcher}{Institute for Computational Science, University of Z\"urich, Switzerland}{Simulations, baryons, machine learning \textperiodcentered{} with A.\ Schneider and J.\ Stadel}
+
+\mainhead{Education}
+\entry{2017\,--\,21}{PhD in Physics \textmd{\textperiodcentered{} Outstanding}}{Universidad de Zaragoza \& Donostia International Physics Center, Spain}{\href{https://zaguan.unizar.es/record/110751}{\emph{Cosmology with baryons: modelling the cosmic matter distribution for LSS analyses}} \textperiodcentered{} with R.\,E.\ Angulo and C.\ Hern\'andez-Monteagudo}
+\entry{2014\,--\,17}{MSc in Astrophysics and Cosmology \textmd{\textperiodcentered{} 110/110}}{Universit\`a di Bologna, Italy}{}
+\entry{2011\,--\,14}{BSc in Astronomy \textmd{\textperiodcentered{} 109/110}}{Universit\`a di Bologna, Italy}{}
+
+\mainhead{Leadership in Euclid}
+\entry{2025\,--}{Co-lead, Joint Cosmological Key Project 4}{Constraining baryonic physics with Euclid DR1 data}{}
+\entry{2024\,--}{Lead, Baryonic Physics Work Package}{Euclid Cosmological Simulations Science Working Group}{}
+
+\mainhead{Supercomputing projects}
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}>{\color{muted}}l@{\hspace{.8em}}X@{\hspace{.6em}}>{\bfseries}r@{}}
+  PI & Euclid Emulator 3 simulation suite, Alps (CSCS) & 72\,M\\
+  PI & MareNostrum 5, AECT-2025-2-0044: emulators of the LSS & 6.0\,M\\
+  Team & MareNostrum 5, AECT-2026-1-0010: Euclid cosmic shear & 9.4\,M\\
+  Team & MareNostrum, AECT-2019-2-0012: LSS simulations & 7.2\,M\\
+  Coord. & Leonardo (CINECA), EHPC-EXT-2025E02-074: Euclid inference & 3.8\,M\\
+  Co-PI & MareNostrum, AECT-2022-1-0025: neutrino mass & 2.5\,M\\
+  \multicolumn{3}{@{}l}{\footnotesize\color{muted}CPU/core hours awarded; BSC = MareNostrum, CSCS = Swiss National Supercomputing Centre}\\
+\end{tabularx}}
+
+\mainhead{Service and outreach}
+{\small
+\begin{itemize}
+  \item Referee for MNRAS, A\&A, ApJ, OJAp and JCAP (20+ papers)
+  \item Local Organising Committee of three meetings: Euclid Cluster Science Group (Bologna, 2023), CosmoLSS (DIPC, 2023), International Astronomy Olympiad (2022)
+  \item Equality Committee, DIPC (2020--21), which set up the centre's first Gender Equality Plan; APS Inclusion, Diversity, and Equity Alliance (2020--21)
+  \item Lecturer, COLOURS cosmology school (2025); tutor in physics and programming, Bologna (2016--17)
+  \item Public evening \emph{Arriva il professorone}, Milan (2026); outreach in schools, planetaria and hospitals; inclusive exhibition STR{\O}M (2023); jury of the International Astronomy Olympiad (2022); free \href{https://garico92.github.io/website/media/}{films and images from my simulations}
+\end{itemize}}
+\end{paracol}
+\newpage
+\begin{paracol}{2}
+\sidehead{Technical skills}
+{\small
+\textbf{Programming} \\ {\color{muted}Python, C/C++, Fortran, SQL, Julia}\par\vspace{3pt}
+\textbf{Machine learning} \\ {\color{muted}TensorFlow/Keras, JAX}\par\vspace{3pt}
+\textbf{HPC \& simulations} \\ {\color{muted}MPI/OpenMP, Gadget, CLASS/CAMB, HEALPix}\par}
+
+\sidehead{Languages}
+{\small
+\level{Italian}{native}
+\level{English}{proficient}
+\level{Spanish}{proficient}
+\level{Basque}{beginner}}
+
+\sidehead{Awards}
+{\small
+\textbf{INFN research grant} {\color{muted}2025}\par\vspace{2pt}
+\textbf{CEFCA summer fellowship} {\color{muted}2016}\par\vspace{2pt}
+\textbf{G.\ Schiaparelli National Award for Astronomy} {\color{muted}2009}\par}
+
+
+\sidehead{Research visits}
+{\small\raggedright
+\textbf{IAS Paris-Saclay} {\color{muted}2026}\par\vspace{2pt}
+\textbf{IoA Cambridge} {\color{muted}2026}\par\vspace{2pt}
+\textbf{DIPC San Sebasti\'an} {\color{muted}2025}\par\vspace{2pt}
+\textbf{Kavli IPMU Tokyo} {\color{muted}2023, 2024}\par\vspace{2pt}
+\textbf{Oxford} {\color{muted}2024}\par\vspace{2pt}
+\textbf{MPA Garching} {\color{muted}2020}\par\vspace{2pt}
+\textbf{CEFCA Teruel} {\color{muted}2016}\par}
+
+\switchcolumn
+\mainhead{Research highlights}
+{\footnotesize\color{muted}Seven of 30+ refereed papers, 9 as first or corresponding author --- \href{https://garico92.github.io/website/publications/}{full list}\par}\vspace{2pt}
+\newcommand{\highlight}[2]{\par\addvspace{5pt}{\footnotesize\fullcite{#1}\par}\vspace{1pt}{\small #2\par}}
+\highlight{Burger2025}{Extends the emulation of baryonic effects to the matter bispectrum, for analyses of higher-order statistics in Euclid.}
+\highlight{Arico2024}{Baryonification extended to gas temperature and pressure: a self-consistent model of the thermal Sunyaev--Zel'dovich effect, weak lensing and their cross-correlation, matching hydrodynamical simulations at the per-cent level for the matter.}
+\highlight{Arico2023}{A new weak-lensing pipeline built on emulators: the first analysis of DES Y3 cosmic shear using all angular scales, constraining cosmology and baryons together; $S_8$ consistent with Planck.}
+\highlight{Chen2023}{With the Dark Energy Survey: constraints on baryonic feedback from the small-scale DES Y3 cosmic shear that the official analysis discarded.}
+\highlight{Arico2020b}{The first baryonic model that reproduces both the power spectrum and the bispectrum of hydrodynamical simulations, showing that the bispectrum carries information on feedback from supermassive black holes.}
+\highlight{Arico2020c}{A neural-network emulator of the baryonic suppression of the matter power spectrum, accurate to 1--2\,\% over a 15-dimensional space of cosmology and astrophysics; public in BACCOemu.}
+\highlight{Arico2020a}{The framework behind most of my work: $N$-body simulations with cosmology rescaling and a new baryonification model, reproducing hydrodynamical simulations to better than 1\,\%.}
+
+\mainhead{Selected talks}
+{\footnotesize\color{muted}A selection of 50+ talks: full list at \href{https://garico92.github.io/website/conferences/}{garico92.github.io/website/conferences}, recordings at \href{https://garico92.github.io/website/talks/}{/talks}\par}\vspace{3pt}
+{\small
+\begin{itemize}
+  \item Invited lecturer, COLOURS cosmology school, Institut Pascal, Paris-Saclay (2025)
+  \item Invited plenary talk and chair, \emph{Early and Late Universe Cosmology}, Paris-Saclay (2024)
+  \item Invited talk and chair, \emph{Baryons in the Universe}, Kavli IPMU, Tokyo (2024)
+  \item Invited seminar, CosKASI series, Korea Astronomy and Space Science Institute (2023)
+  \item Invited panellist, \emph{The State of $S_8$ in 2023}, Cosmology from Home (2023)
+  \item Invited talk, Cosmology Talks series (2023)
+  \item Invited plenary talk, Cosmology from Home (2022)
+  \item Talk, Friends of Friends conference, C\'ordoba, Argentina (2022)
+  \item Invited seminars, ICS Z\"urich (2022) and ICCUB Barcelona (2021)
+\end{itemize}}
+
+\vfill
+{\footnotesize\color{muted}Updated November 2026. Full CV, complete publication list and talk recordings: \href{https://garico92.github.io/website/}{garico92.github.io/website}\par}
+\end{paracol}
+\end{document}

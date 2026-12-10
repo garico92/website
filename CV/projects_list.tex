@@ -1,0 +1,60 @@
+
+\documentclass{cv}
+
+%\newcommand{\mnras}{Monthly Notices of the Royal Astronomical Society}
+
+\usepackage[top=0.75in, left=0.75in, right=0.75in, bottom=0.75in]{geometry}
+
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\usepackage{graphicx}
+\usepackage{dirtytalk}
+\usepackage[export]{adjustbox}
+\usepackage{multicol}
+% You can place bibtex citations for your publications in the references.bib file, which is called here. You can download bibtex citations for your publications so that you don't have to type all the information in for each one.
+
+\usepackage{etoolbox,refcount}
+
+\newcounter{countitems}
+\newcounter{nextitemizecount}
+\newcommand{\setupcountitems}{%
+  \stepcounter{nextitemizecount}%
+  \setcounter{countitems}{0}%
+  \preto\item{\stepcounter{countitems}}%
+}
+\makeatletter
+\newcommand{\computecountitems}{%
+  \edef\@currentlabel{\number\c@countitems}%
+  \label{countitems@\number\numexpr\value{nextitemizecount}-1\relax}%
+}
+\newcommand{\nextitemizecount}{%
+  \getrefnumber{countitems@\number\c@nextitemizecount}%
+}
+\makeatother
+\AtBeginEnvironment{itemize}{\setupcountitems}
+\AtEndEnvironment{itemize}{\computecountitems}
+
+\begin{document}
+
+\nocite{*}
+
+	\begin{center}
+%	    \textit{R\'esum\'e}\\
+        \textit{List of research prjects}\\
+		{\Large \textbf{Giovanni Aric\`o}\par}
+	%	Pronouns: he or they\\
+		%(+39) 3293350497
+        %\includegraphics[width=.15\textwidth]{passport_picture.jpg}
+	\end{center}
+
+I have led and co-led several scientific projects, including high-performance computing and European and national projects; My projects amounted a total of :
+\begin{itemize}
+\item “Constraining cosmology and astrophysics with emulators of the large-scale structure of the universe”, AECT-2025-2-0044, Red Española de Supercomputación, PI Aricò G., 6.0 million CPU hours awarded (~200,000 euro), 01/07/2025-30/11/2025; 
+\item “Probing Cosmology through accurate modelling of non-linear scales”, 25864/2023-1,  Istituto Nazionale di Fisica Nucleare, PI Aricò G., 72616 euro, 01/01/2025-31/12/2026;
+\item “PNAYA”,  PID2021-128338NB-I00, Plan Estatal de Investigación Científica y Técnica y de Innovación, PI Angulo R., served as scientific team member contributing in baryonic physics, 165,165 euro,  01/09/2022 - 31/08/2025;
+\item “Euclid Emulator 3 simulation project”, University of Zurich / Swiss National computing center, 72 million core hours (~650,000 euro), PI Aricò G., 01/06/2023-31/12/2024;
+\item “Towards constraining neutrino mass from galaxy clustering measurements”, AECT-2022-1-0025, Red Española de Supercomputación, PI Zennaro M., scientific team member contributing in numerical N-body simulations, 2.5 million CPU hours awarded (80,500 euro), 03/2022-07/2022;
+\item “Numerical simulations of the large-scale structure in the Universe”, AECT-2019-2-0012, Red Española de Supercomputación, PI Angulo R., Co-PI contributing in baryonic models, 6.5 million CPU hours awarded (~220,000 euro), 07/2019-11/2019;
+\item “Bias and Clustering Calculations Optimised: Maximising discovery with galaxy surveys”, ERC-Stg2016-716151, European Research Council, PI Angulo R., scientific team member contributing to the design and realisation of BACCOemu, 1,366,200 euro, 01/09/2017 - 31/08/2023;
+\end{itemize}
+    
+\end{document}
