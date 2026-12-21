@@ -9,6 +9,12 @@
 #   images     optional: small pictures under the text, from a page bundle, linking to that page
 #                images: { page: /events/professorone, files: [featured.jpg, stage.jpg] }
 
+- date: 2027-08-09
+  tag: Talk
+  text: "Invited speaker at the [ICTP-SAIFR Workshop on Precision Cosmology](https://www.ictp-saifr.org/wpc2027), Principia Institute, São Paulo, 9–13 August 2027."
+- date: 2026-12-29
+  tag: Outreach
+  text: "Public talk *Cacciatori di luce e simulatori di stelle* at the [Planetario Metropolitano Pythagoras](https://www.planetariumpythagoras.com/3567/sotto-le-stelle-di-natale-2026/), Reggio Calabria, as part of the *Sotto le Stelle di Natale 2026* programme."
 - date: 2026-11-26
   tag: Outreach
   text: "New film on the Media page: [*Connecting the luminous and dark Universe*](media/#luminous-and-dark-universe). City lights reveal the landscape beneath them; galaxies reveal the dark matter."
