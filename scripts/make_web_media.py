@@ -110,6 +110,17 @@ ITEMS = [
         "crf": 20,
     },
     {
+        # 3D baryonification film (marenostrum/outreach/baryonification, make_movie.py, v5, Dec 2026).
+        # Re-encoded from the 63 MB render to ~3 Mbit/s (x264 slow, CRF 23, maxrate 4M) for the web.
+        "id": "baryonification-3d",
+        "kind": "ready",
+        "source": "baryonification_3d.mp4",
+        "file": "baryonification-3d.mp4",
+        "poster_time_s": 24.0,                     # gas ejection: arrows, virial radius, orange glow
+        "poster_width": 1280,
+        "poster_quality": 80,
+    },
+    {
         "id": "periodic-boundary-conditions",
         "kind": "ready",         # already web-sized: no re-encode (only the credit at the end)
         "source": "periodic_boundary_conditions.mp4",

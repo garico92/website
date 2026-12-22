@@ -58,6 +58,19 @@ The algorithm is described in [Aricò et al. 2020, MNRAS 495, 4800](https://doi.
 {{< /media-item >}}
 
 {{< media-item
+    id="baryonification-3d"
+    title="Baryonification in 3D"
+    alt="Animation: the camera flies into the most massive halo of a cosmological simulation; particles are pushed out of the halo by feedback and pulled into the central galaxy, then the stars, gas and dark matter are shown one by one and together, before zooming out to the whole box."
+    note="Gravity-only particle-mesh simulation, 100 Mpc/*h* box, 512³ particles, *z* = 0; baryonic correction model of [Aricò et al. 2020](https://doi.org/10.1093/mnras/staa1478), 2021, with its default parameters. Zoomed halo: M<sub>200c</sub> = 3.8 × 10¹⁴ *h*⁻¹ M<sub>☉</sub>."
+>}}
+The same method, now in three dimensions. The simulation is a gravity-only run of a 100 Mpc/*h* box with 512³ particles. Each halo is "baryonified" with the baryonic correction model used in BACCO, with its default parameters. Inside r<sub>200</sub> every particle is moved radially in spherical shells, so that the halo follows a dark matter + gas + stars profile, and each particle is tagged with the fraction of its mass in each component. The video stays faithful to the model in what moves and in which direction, but several things are shown differently for clarity:
+
+- **Displacements.** In the model they are small (a few kpc in the core, a few percent of r<sub>200</sub> in the bulk); only the gas ejected by feedback travels far, up to several r<sub>200</sub>. In the video they are strongly exaggerated, and the ejection and the contraction of the core are shown one after the other.
+- **Galaxies.** In the model, stars are a mass fraction carried by the particles: a central galaxy with a fixed profile, and satellite stars spread like the dark matter. In the video, the central galaxy is drawn with the model's profile, and the satellite stellar mass is gathered into individual satellite galaxies placed following the dark matter. Their sizes follow the observed stellar size–mass relation: real size in the close-up, enlarged up to twice in the wider views for visibility. Total stellar masses are unchanged.
+- **Particle sizes and colours.** Each particle is drawn as a soft blob whose size grows with the mass it carries in the component shown. Brightness is on a logarithmic scale, separately for each component. In the composite view, gas and stars are laid semi-transparently over the dark matter.
+{{< /media-item >}}
+
+{{< media-item
     id="periodic-boundary-conditions"
     title="Periodic boundary conditions"
     alt="Animation of a cosmological simulation box: particles start on a regular lattice and cluster under gravity; a red particle leaves through one face of the box and re-enters from the opposite one, while the box is shown repeated in a 3 × 3 × 3 grid of identical copies."
