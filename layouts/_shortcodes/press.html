@@ -1,0 +1,22 @@
+{{/*
+  press — a "Press" button that opens the list of articles about an event.
+  Usage: {{< press >}} in the page, with the articles in the front matter:
+    press:
+      - { outlet: CityNow, date: 2026-12-28, title: "...", url: https://... }
+  Native <details>, no JavaScript. Styles: .ga-press in assets/css/custom.css.
+*/}}
+{{- with .Page.Params.press -}}
+<details class="ga ga-press not-prose">
+  <summary class="tg-btn tg-btn--primary"><span class="tg-ico">{{ partial "functions/get_icon" (dict "name" "newspaper") }}</span>Press ({{ len . }})</summary>
+  <ul class="ga-press__list">
+    {{- range . }}
+    <li>
+      <a href="{{ .url }}" target="_blank" rel="noopener">
+        <span class="ga-press__outlet">{{ .outlet }}{{ with .date }} · <time datetime="{{ (time.AsTime .).Format "2006-01-02" }}">{{ (time.AsTime .).Format "2 Jan 2006" }}</time>{{ end }}</span>
+        <span class="ga-press__title" lang="{{ .lang | default "it" }}">{{ .title }} <span class="tg-ico">{{ partial "functions/get_icon" (dict "name" "arrow-top-right-on-square") }}</span></span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</details>
+{{- end -}}

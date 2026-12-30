@@ -30,7 +30,7 @@
             <span class="ga-feed__text">{{ .text | $page.RenderString }}</span>
             {{ with .images }}{{ $ip := site.GetPage .page }}{{ with $ip }}
             <div class="ga-feed__pics">
-              {{ range $it.images.files }}{{ with $ip.Resources.Get . }}{{ $t := .Fill "160x160 Center webp q75" }}
+              {{ range $it.images.files }}{{ with $ip.Resources.Get . }}{{ $t := .Fill (printf "160x160 %s webp q75" ($it.images.anchor | default "Center")) }}
               <a href="{{ $ip.RelPermalink }}" aria-label="Photos: {{ $ip.Title }}"><img src="{{ $t.RelPermalink }}" width="80" height="80" alt="" loading="lazy" decoding="async"></a>
               {{ end }}{{ end }}
             </div>
